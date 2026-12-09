@@ -131,8 +131,9 @@ const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<s
 
 function paginaInicial() {
   const corpo = `
-<div class="portas">${Object.entries(SECOES).map(([k, v]) => `<a class="porta porta-${k}" href="/${k}/"><strong>${v.nome}</strong><span>${v.texto}</span><em>${ferramentas.filter((t) => t.secao === k).length} calculadoras</em></a>`).join('')}</div>
-${Object.entries(SECOES).map(([k, v]) => `<section class="sec-${k}"><h2 id="${k}">${v.titulo}</h2>\n<ul class="lista">${ferramentas.filter((t) => t.secao === k).map(cartao).join('')}</ul></section>`).join('\n')}`;
+${Object.entries(SECOES).map(([k, v]) => `<section class="sec-${k} bloco">
+<a class="porta porta-${k}" href="/${k}/" id="${k}"><strong>${v.nome}</strong><span>${v.texto}</span><em>Ver as ${ferramentas.filter((t) => t.secao === k).length} calculadoras da ${v.nome.toLowerCase()}</em></a>
+<ul class="lista">${ferramentas.filter((t) => t.secao === k).map(cartao).join('')}</ul></section>`).join('\n')}`;
   const hero = `<section class="hero"><div class="wrap">
 <h1>As contas do campo, feitas na hora</h1>
 <p>Para a lavoura e para o gado. Digite os números da sua propriedade e veja o resultado, com a fórmula e a fonte explicadas.</p>

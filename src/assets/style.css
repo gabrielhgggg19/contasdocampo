@@ -78,9 +78,9 @@ body.sec-pecuaria .hero{background-color:#4A2C14}
 .migalha-hero{margin:0 0 6px;font-size:1rem;color:#DDEBD8}
 .migalha-hero a{color:#fff}
 /* duas portas na página inicial */
-.portas{display:grid;gap:14px;margin:28px 0 8px}
-@media(min-width:760px){.portas{grid-template-columns:1fr 1fr}}
-.porta{display:block;text-decoration:none;color:#fff;border-radius:var(--raio);padding:22px 22px 20px;min-height:150px}
+.bloco{margin:32px 0 8px}
+.porta{display:block;text-decoration:none;color:#fff;border-radius:var(--raio) var(--raio) 0 0;padding:22px 22px 20px}
+.bloco .lista{border-top:0;border-radius:0 0 var(--raio) var(--raio)}
 .porta strong{display:block;font-size:1.7rem;line-height:1.1;margin-bottom:6px}
 .porta span{display:block;color:rgba(255,255,255,.88)}
 .porta em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
