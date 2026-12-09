@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+const await_import_fs = () => ({ readdirSync });
 import { build } from '../build.mjs';
 const slugs = build();
 const arq = (s) => `dist/${s ? s + '/' : ''}index.html`;
@@ -50,4 +51,18 @@ test('REVISÃO: privacidade com aviso exigido pelo AdSense e links', () => {
   assert.match(h, /fornecedores terceiros, incluindo o Google/);
   assert.match(h, /href="https:\/\/adssettings\.google\.com/);
   assert.match(h, /href="https:\/\/policies\.google\.com\/technologies\/ads/);
+});
+test('SEÇÕES: toda ferramenta tem seção válida e as páginas /lavoura/ e /pecuaria/ existem', () => {
+  const { readdirSync } = await_import_fs();
+  for (const f of readdirSync('src/tools')) {
+    const t = JSON.parse(readFileSync('src/tools/' + f, 'utf8'));
+    assert.ok(['lavoura', 'pecuaria'].includes(t.secao), `${f} sem seção`);
+  }
+  assert.ok(existsSync('dist/lavoura/index.html')); assert.ok(existsSync('dist/pecuaria/index.html'));
+  assert.match(readFileSync('dist/pecuaria/index.html', 'utf8'), /class="sec-pecuaria"/);
+  assert.match(readFileSync('dist/arroba-do-boi/index.html', 'utf8'), /class="sec-pecuaria"/);
+});
+test('TERMOS: página de termos existe e está no rodapé', () => {
+  assert.ok(existsSync('dist/termos/index.html'));
+  assert.match(readFileSync('dist/index.html', 'utf8'), /href="\/termos\/"/);
 });

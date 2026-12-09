@@ -1,0 +1,47 @@
+{
+  "slug": "calibracao-pulverizador",
+  "ordem": 10,
+  "secao": "lavoura",
+  "calc": "pulverizador",
+  "titulo": "Calibração do pulverizador: quantos litros por hectare (L/ha)",
+  "h1": "Calibração do pulverizador",
+  "descricao": "Descubra quantos litros de calda por hectare o seu pulverizador de barra está aplicando, a partir da vazão dos bicos, da velocidade e do espaçamento entre bicos.",
+  "resumoCurto": "Litros de calda por hectare que a máquina aplica.",
+  "campos": [
+    {
+      "id": "vazaoBico",
+      "rotulo": "Vazão média por bico",
+      "unidade": "litros por minuto",
+      "ajuda": "Colete a água de um bico por 1 minuto numa jarra medidora. Faça em vários bicos e tire a média."
+    },
+    {
+      "id": "velocidade",
+      "rotulo": "Velocidade do trator",
+      "unidade": "km/h",
+      "padrao": 6,
+      "ajuda": "Marque 50 metros e cronometre: velocidade = 180 ÷ segundos gastos."
+    },
+    {
+      "id": "espacamento",
+      "rotulo": "Espaçamento entre bicos",
+      "unidade": "cm",
+      "padrao": 50
+    }
+  ],
+  "alerta": "Calibre com água limpa, sem produto. Siga a bula e o receituário agronômico na hora de aplicar.",
+  "exemplo": [
+    "Cada bico soltou 0,8 litro por minuto, o trator anda a 6 km/h e os bicos ficam a 50 cm um do outro.",
+    "Taxa de aplicação = 60.000 × 0,8 ÷ (6 × 50) = 48.000 ÷ 300 = 160 litros por hectare."
+  ],
+  "explicacao": [
+    "Calibrar o pulverizador é conferir quantos litros de calda ele joga em cada hectare. Se a máquina aplica mais ou menos do que a bula pede, o produto perde efeito ou é desperdiçado.",
+    "A conta usa três medidas: quanto cada bico solta por minuto, a velocidade do trator e a distância entre os bicos na barra. O número 60.000 só acerta as unidades.",
+    "Depois de saber os litros por hectare, use a calculadora de defensivo por tanque para saber quanto produto colocar em cada tanque."
+  ],
+  "fontes": [
+    {
+      "nome": "ESALQ/USP — Regulagem e calibração de pulverizadores (fórmulas para barras)",
+      "url": "https://edisciplinas.usp.br/mod/resource/view.php?id=2326324"
+    }
+  ]
+}

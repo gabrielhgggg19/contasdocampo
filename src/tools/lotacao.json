@@ -1,0 +1,43 @@
+{
+  "slug": "lotacao-de-pasto",
+  "ordem": 2,
+  "secao": "pecuaria",
+  "calc": "lotacao",
+  "titulo": "Calculadora de lotação de pasto: UA por hectare",
+  "h1": "Calculadora de lotação de pasto",
+  "descricao": "Calcule a taxa de lotação do pasto em unidades animais por hectare (UA/ha), a partir do número de animais, do peso médio e da área.",
+  "resumoCurto": "Unidades animais (UA) por hectare de pasto.",
+  "campos": [
+    {
+      "id": "cabecas",
+      "rotulo": "Número de animais",
+      "unidade": "cabeças"
+    },
+    {
+      "id": "pesoMedio",
+      "rotulo": "Peso médio",
+      "unidade": "kg"
+    },
+    {
+      "id": "areaHa",
+      "rotulo": "Área de pasto",
+      "unidade": "hectares"
+    }
+  ],
+  "exemplo": [
+    "100 animais com peso médio de 360 kg em 40 hectares de pasto.",
+    "Unidades animais = 100 × 360 ÷ 450 = 80 UA.",
+    "Lotação = 80 ÷ 40 = 2 UA por hectare."
+  ],
+  "explicacao": [
+    "A unidade animal (UA) padroniza animais de pesos diferentes. No Brasil, 1 UA equivale a 450 kg de peso vivo.",
+    "A lotação é o total de UA dividido pela área de pasto. Ela mostra se o pasto está com animais de mais ou de menos.",
+    "A lotação ideal depende do capim, da adubação e da época do ano. Na seca, o pasto aguenta menos animais."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa — Métodos de cálculo de taxa de lotação em pastagens",
+      "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/47626/1/PROCIPMS2006.00114.pdf"
+    }
+  ]
+}

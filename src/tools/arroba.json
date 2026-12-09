@@ -1,0 +1,47 @@
+{
+  "slug": "arroba-do-boi",
+  "ordem": 1,
+  "secao": "pecuaria",
+  "calc": "arroba",
+  "titulo": "Calculadora de arroba do boi: peso vivo em arrobas",
+  "h1": "Calculadora de arroba do boi",
+  "descricao": "Converta o peso vivo do boi em arrobas de carcaça, usando o rendimento de carcaça, e veja quanto o animal vale pelo preço da arroba.",
+  "resumoCurto": "Peso vivo em arrobas e valor do animal.",
+  "campos": [
+    {
+      "id": "pesoVivo",
+      "rotulo": "Peso vivo",
+      "unidade": "kg"
+    },
+    {
+      "id": "rendimento",
+      "rotulo": "Rendimento de carcaça",
+      "unidade": "%",
+      "padrao": 52,
+      "ajuda": "Boi gordo costuma render de 50% a 56%. Use o do seu último abate, se souber."
+    },
+    {
+      "id": "preco",
+      "rotulo": "Preço da arroba",
+      "unidade": "R$",
+      "padrao": 0,
+      "ajuda": "Opcional. Deixe 0 para calcular só as arrobas."
+    }
+  ],
+  "exemplo": [
+    "Um boi de 550 kg de peso vivo, com rendimento de carcaça de 56%.",
+    "Carcaça = 550 × 0,56 = 308 kg. Arrobas = 308 ÷ 15 = 20,53 @.",
+    "Com a arroba a R$ 400, o boi vale cerca de R$ 8.213,33."
+  ],
+  "explicacao": [
+    "No Brasil, a arroba do boi equivale a 15 kg de carcaça, não de peso vivo. Por isso, um boi de 540 kg vivo com 50% de rendimento tem 18 arrobas, e não 36.",
+    "Rendimento de carcaça é a parte do peso vivo que vira carcaça no frigorífico. Ele muda com a raça, o acabamento e o jejum antes da pesagem.",
+    "Para comparar lotes, use sempre a mesma referência de pesagem (com ou sem jejum)."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte — arroba de 15 kg de carcaça",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}

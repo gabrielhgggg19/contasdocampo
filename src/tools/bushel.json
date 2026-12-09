@@ -1,0 +1,58 @@
+{
+  "slug": "bushel-para-saca",
+  "ordem": 13,
+  "secao": "lavoura",
+  "calc": "bushel",
+  "titulo": "Bushel para saca: converter o preço de Chicago em reais por saca",
+  "h1": "Conversor de bushel para saca",
+  "descricao": "Converta o preço da soja, do milho ou do trigo na bolsa de Chicago (dólares por bushel) em reais por saca de 60 kg.",
+  "resumoCurto": "Preço de Chicago (US$/bushel) em R$ por saca.",
+  "campos": [
+    {
+      "id": "precoBushel",
+      "rotulo": "Preço na bolsa",
+      "unidade": "US$ por bushel",
+      "ajuda": "Ex.: soja a 10,50 dólares por bushel."
+    },
+    {
+      "id": "cambio",
+      "rotulo": "Dólar",
+      "unidade": "R$"
+    },
+    {
+      "id": "grao",
+      "rotulo": "Grão",
+      "padrao": "soja",
+      "opcoes": [
+        {
+          "valor": "soja",
+          "rotulo": "Soja (27,2 kg por bushel)"
+        },
+        {
+          "valor": "milho",
+          "rotulo": "Milho (25,4 kg por bushel)"
+        },
+        {
+          "valor": "trigo",
+          "rotulo": "Trigo (27,2 kg por bushel)"
+        }
+      ]
+    }
+  ],
+  "exemplo": [
+    "Soja a US$ 10,00 por bushel, com o dólar a R$ 5,50.",
+    "Um bushel de soja pesa 27,2155 kg. Uma saca tem 60 kg, ou 2,2046 bushels.",
+    "Preço por saca = 10 × 5,50 × 60 ÷ 27,2155 = R$ 121,25."
+  ],
+  "explicacao": [
+    "Nos Estados Unidos, os grãos são vendidos em bushels. O bushel de soja e de trigo pesa 27,2155 kg, e o de milho, 25,4012 kg.",
+    "A conta transforma o preço em dólares por bushel em reais por saca de 60 kg.",
+    "O preço pago ao produtor no Brasil também depende do prêmio de porto, do frete e dos impostos, por isso costuma ser diferente desse valor de referência."
+  ],
+  "fontes": [
+    {
+      "nome": "USDA — Weights, measures and conversion factors for agricultural commodities",
+      "url": "https://www.ers.usda.gov/publications/pub-details/?pubid=41881"
+    }
+  ]
+}

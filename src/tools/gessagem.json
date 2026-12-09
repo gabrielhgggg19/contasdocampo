@@ -1,0 +1,58 @@
+{
+  "slug": "calculadora-de-gessagem",
+  "ordem": 11,
+  "secao": "lavoura",
+  "calc": "gessagem",
+  "titulo": "Calculadora de gessagem: quanto gesso agrícola por hectare",
+  "h1": "Calculadora de gessagem",
+  "descricao": "Calcule a dose de gesso agrícola por hectare a partir do teor de argila do solo, pelo critério da Embrapa para culturas anuais e perenes.",
+  "resumoCurto": "Quilos de gesso agrícola por hectare pela argila do solo.",
+  "campos": [
+    {
+      "id": "argila",
+      "rotulo": "Teor de argila",
+      "unidade": "%",
+      "ajuda": "Da análise de solo (camada de 20 a 40 cm). Se estiver em g/kg, divida por 10."
+    },
+    {
+      "id": "tipo",
+      "rotulo": "Tipo de cultura",
+      "padrao": "anual",
+      "opcoes": [
+        {
+          "valor": "anual",
+          "rotulo": "Anual (soja, milho, feijão)"
+        },
+        {
+          "valor": "perene",
+          "rotulo": "Perene (café, citros)"
+        }
+      ]
+    },
+    {
+      "id": "areaHa",
+      "rotulo": "Área",
+      "unidade": "hectares",
+      "padrao": 1
+    }
+  ],
+  "exemplo": [
+    "Solo com 40% de argila, para soja (cultura anual).",
+    "Dose = 50 × 40 = 2.000 kg de gesso por hectare."
+  ],
+  "explicacao": [
+    "O gesso agrícola leva cálcio e enxofre para as camadas mais fundas do solo e diminui o alumínio tóxico. Assim as raízes descem mais e a planta aguenta melhor os veranicos.",
+    "A Embrapa Cerrados recomenda 50 kg de gesso por ponto percentual de argila para culturas anuais e 75 kg para perenes.",
+    "Só aplique gesso quando a análise da camada de 20 a 40 cm indicar necessidade (cálcio baixo ou alumínio alto). Confirme com um agrônomo."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa — Gesso agrícola: dose pelo teor de argila",
+      "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/564837/1/art009.pdf"
+    },
+    {
+      "nome": "Embrapa Cerrados — Uso de gesso agrícola nos solos do Cerrado (Circular Técnica 32)",
+      "url": "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/568533/1/cirtec32.pdf"
+    }
+  ]
+}

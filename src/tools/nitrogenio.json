@@ -1,0 +1,58 @@
+{
+  "slug": "calculadora-ureia-nitrogenio",
+  "ordem": 12,
+  "secao": "lavoura",
+  "calc": "nitrogenio",
+  "titulo": "Calculadora de ureia: quanto adubo para a dose de nitrogênio",
+  "h1": "Calculadora de ureia e nitrogênio",
+  "descricao": "Saiba quantos quilos de ureia, sulfato de amônio ou nitrato de amônio aplicar para chegar à dose de nitrogênio recomendada.",
+  "resumoCurto": "Quilos de ureia ou outro adubo para a dose de N.",
+  "campos": [
+    {
+      "id": "doseN",
+      "rotulo": "Dose de nitrogênio (N)",
+      "unidade": "kg/ha",
+      "ajuda": "Da recomendação de adubação."
+    },
+    {
+      "id": "fonte",
+      "rotulo": "Adubo",
+      "padrao": "ureia",
+      "opcoes": [
+        {
+          "valor": "ureia",
+          "rotulo": "Ureia (45% de N)"
+        },
+        {
+          "valor": "sulfato",
+          "rotulo": "Sulfato de amônio (20% de N)"
+        },
+        {
+          "valor": "nitrato",
+          "rotulo": "Nitrato de amônio (32% de N)"
+        }
+      ]
+    },
+    {
+      "id": "areaHa",
+      "rotulo": "Área",
+      "unidade": "hectares",
+      "padrao": 1
+    }
+  ],
+  "exemplo": [
+    "A recomendação é de 90 kg de N por hectare, usando ureia.",
+    "A ureia tem 45% de N: 90 ÷ 0,45 = 200 kg de ureia por hectare, ou 4 sacos de 50 kg."
+  ],
+  "explicacao": [
+    "Cada adubo tem uma quantidade de nitrogênio. A ureia tem 45%, ou seja, 100 kg de ureia trazem 45 kg de N.",
+    "Para saber quanto adubo usar, divida a dose de N pelo teor do adubo em fração (45% = 0,45).",
+    "Confira o teor garantido na embalagem: se for diferente do padrão usado aqui, o resultado muda na mesma proporção."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Cerrados — Cerrado: correção do solo e adubação",
+      "url": "https://www.embrapa.br/cerrados"
+    }
+  ]
+}

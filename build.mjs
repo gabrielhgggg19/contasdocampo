@@ -10,12 +10,16 @@ const lerPasta = (p) => existsSync(p)
 export const ferramentas = lerPasta(join(SRC, 'tools')).sort((a, b) => (a.ordem ?? 99) - (b.ordem ?? 99));
 const paginas = lerPasta(join(SRC, 'pages'));
 
+export const SECOES = {
+  lavoura: { nome: 'Lavoura', titulo: 'Calculadoras da lavoura', texto: 'Calagem, adubo, sementes, pulverização, colheita e venda dos grãos.' },
+  pecuaria: { nome: 'Pecuária', titulo: 'Calculadoras da pecuária', texto: 'Arroba do boi, lotação de pasto, ganho de peso e custo da engorda.' },
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (slug) => `${site.url}/${slug ? slug + '/' : ''}`;
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#86EFAC" d="M12 2c-3 4-3 8 0 11 3-3 3-7 0-11Z"/><path fill="#4ADE80" d="M5 9c0 4 3 6 6.5 6.5C11 12 9 9.5 5 9Zm14 0c-4 .5-6 3-6.5 6.5C16 15 19 13 19 9Z"/><rect x="11.3" y="12" width="1.4" height="10" rx=".7" fill="#DCFCE7"/></svg>`;
 
-function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '' }) {
+function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao = 'lavoura' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -37,10 +41,10 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '' }) {
 <link rel="stylesheet" href="/assets/style.css">
 ${ld}
 </head>
-<body>
+<body class="sec-${secao}">
 <header class="topo"><div class="wrap">
 <a class="marca" href="/">${LOGO}${esc(site.nome)}</a>
-<nav aria-label="Principal"><a href="/#ferramentas">Calculadoras</a> <a href="/sobre/">Sobre</a></nav>
+<nav aria-label="Principal"><a href="/lavoura/">Lavoura</a> <a href="/pecuaria/">Pecuária</a> <a href="/sobre/">Sobre</a></nav>
 </div></header>
 ${hero}
 <main class="wrap">
@@ -48,7 +52,7 @@ ${corpo}
 </main>
 <footer><div class="wrap">
 <p>${esc(site.nome)} — ${esc(site.slogan)}. Resultados são estimativas; confirme com um agrônomo.</p>
-<p><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a><a href="/contato/">Contato</a></p>
+<p><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></p>
 <p>© ${site.ano} ${esc(site.nome)}</p>
 </div></footer>
 <script type="module" src="/assets/app.js"></script>
@@ -69,10 +73,11 @@ function campoHtml(c) {
 }
 
 function paginaFerramenta(t) {
-  const relacionadas = ferramentas.filter((x) => x.slug !== t.slug).slice(0, 4);
+  const relacionadas = ferramentas.filter((x) => x.slug !== t.slug && x.secao === t.secao).slice(0, 4);
+  const sec = SECOES[t.secao];
   const faq = (t.faq || []);
   const corpo = `
-<p class="migalha"><a href="/">Início</a> › ${esc(t.h1)}</p>
+<p class="migalha"><a href="/">Início</a> › <a href="/${t.secao}/">${sec.nome}</a> › ${esc(t.h1)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.descricao)}</p>
 <section class="card" aria-label="Calculadora">
@@ -90,15 +95,16 @@ ${t.explicacao.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n')}` : ''}
 <p class="fonte"><strong>Fonte:</strong> ${t.fontes.map((f) => `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.nome)}</a>`).join('; ')}.</p>
 <p class="aviso">Resultado estimado, com base nas fórmulas da fonte citada. Para decisões na lavoura, confirme com um engenheiro agrônomo.</p>
-<h2>Outras calculadoras</h2>
+<h2>Outras calculadoras da ${sec.nome.toLowerCase()}</h2>
 <ul class="lista">${relacionadas.map(cartao).join('')}</ul>`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.descricao, url: url(t.slug), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Qualquer', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: url('') },
-      { '@type': 'ListItem', position: 2, name: t.h1, item: url(t.slug) }] },
+      { '@type': 'ListItem', position: 2, name: sec.nome, item: url(t.secao) },
+      { '@type': 'ListItem', position: 3, name: t.h1, item: url(t.slug) }] },
   ];
-  return layout({ titulo: t.titulo, descricao: t.descricao, slug: t.slug, corpo, jsonld });
+  return layout({ titulo: t.titulo, descricao: t.descricao, slug: t.slug, corpo, jsonld, secao: t.secao });
 }
 
 const IC = {
@@ -110,6 +116,14 @@ const IC = {
   tanque: '<rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 7V4h6v3M5 13h14"/>',
   custo: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/>',
   perdas: '<circle cx="7" cy="15" r="2"/><circle cx="13" cy="18" r="2"/><circle cx="17" cy="13" r="2"/><path d="M4 8h16"/>',
+  pulverizador: '<path d="M3 8h18M6 8v3M10 8v3M14 8v3M18 8v3"/><path d="M6 14v2M10 14v3M14 14v2M18 14v3"/>',
+  gessagem: '<path d="M4 20h16"/><path d="M4 16h16M4 12h16" stroke-dasharray="2 3"/>',
+  nitrogenio: '<path d="M7 4h10l-1 16H8L7 4Z"/><path d="M10 9l4 6M14 9l-4 6"/>',
+  bushel: '<path d="M4 7h16M4 17h16"/><path d="M8 4l-3 3 3 3M16 14l3 3-3 3"/>',
+  arroba: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M15 12v1.5a2 2 0 0 0 4 0V12"/>',
+  lotacao: '<path d="M3 19h18"/><path d="M5 19v-6l4-3 4 3v6M15 19v-4l3-2 3 2"/>',
+  ganhopeso: '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',
+  custoarroba: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M8 15h3"/>',
   adubacao: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V5h8v3M9.5 13h5"/>',
 };
 const icone = (calc) => `<svg class="ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[calc] || ''}</svg>`;
@@ -117,15 +131,25 @@ const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<s
 
 function paginaInicial() {
   const corpo = `
-<h2 id="ferramentas">Escolha a conta que você quer fazer</h2>
-<ul class="lista">${ferramentas.map(cartao).join('')}</ul>`;
+<div class="portas">${Object.entries(SECOES).map(([k, v]) => `<a class="porta porta-${k}" href="/${k}/"><strong>${v.nome}</strong><span>${v.texto}</span><em>${ferramentas.filter((t) => t.secao === k).length} calculadoras</em></a>`).join('')}</div>
+${Object.entries(SECOES).map(([k, v]) => `<section class="sec-${k}"><h2 id="${k}">${v.titulo}</h2>\n<ul class="lista">${ferramentas.filter((t) => t.secao === k).map(cartao).join('')}</ul></section>`).join('\n')}`;
   const hero = `<section class="hero"><div class="wrap">
-<h1>As contas da lavoura, feitas na hora</h1>
-<p>Calcário, adubo, sementes, umidade, custo da saca. Digite os números da sua roça e veja o resultado, com a fórmula e a fonte explicadas.</p>
+<h1>As contas do campo, feitas na hora</h1>
+<p>Para a lavoura e para o gado. Digite os números da sua propriedade e veja o resultado, com a fórmula e a fonte explicadas.</p>
 <ul class="selos"><li>Grátis e sem cadastro</li><li>Fórmulas da Embrapa e de órgãos oficiais</li><li>Feito para usar no celular</li></ul>
 </div></section>`;
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.nome, url: url(''), inLanguage: 'pt-BR' }];
-  return layout({ hero, titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras agrícolas grátis: calagem, adubação, sacas por hectare, desconto por umidade, alqueire, sementes por metro e mais.', slug: '', corpo, jsonld });
+  return layout({ hero, titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras grátis para lavoura e pecuária: calagem, adubação, sacas por hectare, umidade, arroba do boi, lotação de pasto e mais.', slug: '', corpo, jsonld });
+}
+
+function paginaSecao(k) {
+  const v = SECOES[k];
+  const lista = ferramentas.filter((t) => t.secao === k);
+  const hero = `<section class="hero"><div class="wrap"><p class="migalha-hero"><a href="/">Início</a> › ${v.nome}</p><h1>${v.titulo}</h1><p>${v.texto}</p></div></section>`;
+  const corpo = `<h2>Escolha a calculadora</h2>\n<ul class="lista">${lista.map(cartao).join('')}</ul>`;
+  const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: url('') }, { '@type': 'ListItem', position: 2, name: v.nome, item: url(k) }] }];
+  return layout({ hero, titulo: `${v.titulo} grátis — ${site.nome}`, descricao: `${v.titulo} grátis e sem cadastro: ${v.texto} Fórmulas de fontes oficiais, explicadas passo a passo.`, slug: k, corpo, jsonld, secao: k });
 }
 
 function paginaSimples(p) {
@@ -148,8 +172,9 @@ export function build(opcoes = {}) {
   };
   escrever('', paginaInicial());
   for (const t of ferramentas) escrever(t.slug, paginaFerramenta(t));
+  for (const k of Object.keys(SECOES)) escrever(k, paginaSecao(k));
   for (const p of paginas) escrever(p.slug, paginaSimples(p));
-  const slugs = ['', ...ferramentas.map((t) => t.slug), ...paginas.map((p) => p.slug)];
+  const slugs = ['', ...Object.keys(SECOES), ...ferramentas.map((t) => t.slug), ...paginas.map((p) => p.slug)];
   writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${slugs.map((s) => `<url><loc>${url(s)}</loc></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   return slugs;

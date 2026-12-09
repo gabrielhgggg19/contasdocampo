@@ -1,0 +1,55 @@
+{
+  "slug": "custo-da-arroba-produzida",
+  "ordem": 4,
+  "secao": "pecuaria",
+  "calc": "custoarroba",
+  "titulo": "Calculadora do custo da arroba produzida na engorda",
+  "h1": "Custo da arroba produzida",
+  "descricao": "Descubra quanto custou produzir cada arroba na engorda do gado, a partir do ganho de peso, do rendimento de carcaça e do custo total do período.",
+  "resumoCurto": "Quanto custa produzir cada arroba.",
+  "campos": [
+    {
+      "id": "cabecas",
+      "rotulo": "Número de animais",
+      "unidade": "cabeças"
+    },
+    {
+      "id": "ganhoKg",
+      "rotulo": "Ganho de peso vivo por animal",
+      "unidade": "kg",
+      "ajuda": "Peso de saída menos peso de entrada."
+    },
+    {
+      "id": "rendimento",
+      "rotulo": "Rendimento de carcaça",
+      "unidade": "%",
+      "padrao": 50
+    },
+    {
+      "id": "custoTotal",
+      "rotulo": "Custo total do período",
+      "unidade": "R$",
+      "ajuda": "Ração, sal, pasto, vacinas, mão de obra e demais despesas. Não inclua a compra dos animais."
+    }
+  ],
+  "exemplo": [
+    "100 bois ganharam 150 kg de peso vivo cada, com rendimento de 50%. O custo total foi de R$ 150.000.",
+    "Arrobas produzidas = 100 × 150 × 0,50 ÷ 15 = 500 @.",
+    "Custo por arroba = 150.000 ÷ 500 = R$ 300 por arroba."
+  ],
+  "explicacao": [
+    "O custo da arroba produzida mostra quanto você gastou para colocar cada arroba no animal durante a engorda.",
+    "Se esse custo ficar abaixo do preço de venda da arroba, a engorda deu lucro.",
+    "O ganho é convertido em arrobas pelo rendimento de carcaça, porque a arroba vale 15 kg de carcaça."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    },
+    {
+      "nome": "Conab — Custos de produção pecuária",
+      "url": "https://www.conab.gov.br/info-agro/custos-de-producao"
+    }
+  ]
+}

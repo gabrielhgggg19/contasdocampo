@@ -1,16 +1,53 @@
-{ "slug": "calculadora-adubacao-npk", "ordem": 9, "calc": "adubacao",
+{
+  "slug": "calculadora-adubacao-npk",
+  "ordem": 9,
+  "calc": "adubacao",
   "titulo": "Calculadora de adubação NPK: kg de adubo formulado por hectare",
   "h1": "Calculadora de adubação NPK",
   "descricao": "Informe a recomendação de N, P₂O₅ e K₂O e a fórmula do adubo (como 04-20-20) para saber quantos quilos do formulado aplicar por hectare e o que ele fornece de cada nutriente.",
   "resumoCurto": "Quilos de adubo formulado (ex.: 04-20-20) por hectare.",
   "campos": [
-    { "id": "necN", "rotulo": "Necessidade de N", "unidade": "kg/ha", "padrao": 0, "ajuda": "Da recomendação feita com base na análise de solo." },
-    { "id": "necP", "rotulo": "Necessidade de P₂O₅", "unidade": "kg/ha" },
-    { "id": "necK", "rotulo": "Necessidade de K₂O", "unidade": "kg/ha" },
-    { "id": "teorN", "rotulo": "N no adubo", "unidade": "%", "ajuda": "Primeiro número da fórmula. Em 04-20-20, é 4." },
-    { "id": "teorP", "rotulo": "P₂O₅ no adubo", "unidade": "%", "ajuda": "Segundo número da fórmula." },
-    { "id": "teorK", "rotulo": "K₂O no adubo", "unidade": "%", "ajuda": "Terceiro número da fórmula." },
-    { "id": "areaHa", "rotulo": "Área", "unidade": "hectares", "padrao": 1 }
+    {
+      "id": "necN",
+      "rotulo": "Necessidade de N",
+      "unidade": "kg/ha",
+      "padrao": 0,
+      "ajuda": "Da recomendação feita com base na análise de solo."
+    },
+    {
+      "id": "necP",
+      "rotulo": "Necessidade de P₂O₅",
+      "unidade": "kg/ha"
+    },
+    {
+      "id": "necK",
+      "rotulo": "Necessidade de K₂O",
+      "unidade": "kg/ha"
+    },
+    {
+      "id": "teorN",
+      "rotulo": "N no adubo",
+      "unidade": "%",
+      "ajuda": "Primeiro número da fórmula. Em 04-20-20, é 4."
+    },
+    {
+      "id": "teorP",
+      "rotulo": "P₂O₅ no adubo",
+      "unidade": "%",
+      "ajuda": "Segundo número da fórmula."
+    },
+    {
+      "id": "teorK",
+      "rotulo": "K₂O no adubo",
+      "unidade": "%",
+      "ajuda": "Terceiro número da fórmula."
+    },
+    {
+      "id": "areaHa",
+      "rotulo": "Área",
+      "unidade": "hectares",
+      "padrao": 1
+    }
   ],
   "exemplo": [
     "A recomendação é de 80 kg/ha de P₂O₅ e 60 kg/ha de K₂O, e o adubo é o 04-20-20.",
@@ -23,5 +60,10 @@
     "Quando um nutriente sobra muito, pode compensar outra fórmula ou complementar com adubo simples. A recomendação deve partir da análise de solo, feita com um agrônomo."
   ],
   "fontes": [
-    { "nome": "Embrapa Cerrados — Cerrado: correção do solo e adubação", "url": "https://www.embrapa.br/cerrados" }
-  ] }
+    {
+      "nome": "Embrapa Cerrados — Cerrado: correção do solo e adubação",
+      "url": "https://www.embrapa.br/cerrados"
+    }
+  ],
+  "secao": "lavoura"
+}

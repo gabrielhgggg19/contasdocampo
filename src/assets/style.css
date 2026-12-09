@@ -65,3 +65,26 @@ footer a{color:var(--suave);margin-right:14px}
 .ferr strong{display:block;color:var(--verde-esc);font-size:1.08rem}
 .ferr .txt span{display:block;color:var(--suave);font-size:1rem;line-height:1.4;margin-top:2px}
 @media(min-width:900px){.lista{display:grid;grid-template-columns:1fr 1fr}.lista li:nth-child(n+3){border-top:1px solid #E3ECE2}.lista li:nth-child(2){border-top:0}.lista li:nth-child(odd){border-right:1px solid #E3ECE2}}
+
+/* pecuária: tons de couro */
+.sec-pecuaria{--verde:#7A4A24;--verde-esc:#4A2C14;--borda:#E8D9C7}
+body.sec-pecuaria{--verde-claro:#FAF6F0;background:var(--verde-claro)}
+body.sec-pecuaria .hero{background-color:#4A2C14}
+.sec-pecuaria .ferr .ic{background:#F4E7D8}
+.sec-pecuaria .ferr:hover{background:#FBF4EC}
+.sec-pecuaria .resultado{background:#FBF3EA;border-color:#D9B68F}
+.sec-pecuaria button.calcular{background:#7A4A24}
+.sec-pecuaria button.calcular:hover{background:#4A2C14}
+.migalha-hero{margin:0 0 6px;font-size:1rem;color:#DDEBD8}
+.migalha-hero a{color:#fff}
+/* duas portas na página inicial */
+.portas{display:grid;gap:14px;margin:28px 0 8px}
+@media(min-width:760px){.portas{grid-template-columns:1fr 1fr}}
+.porta{display:block;text-decoration:none;color:#fff;border-radius:var(--raio);padding:22px 22px 20px;min-height:150px}
+.porta strong{display:block;font-size:1.7rem;line-height:1.1;margin-bottom:6px}
+.porta span{display:block;color:rgba(255,255,255,.88)}
+.porta em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
+.porta-lavoura{background:#1F6B35}.porta-lavoura:hover{background:#173F24;color:#fff}
+.porta-pecuaria{background:#7A4A24}.porta-pecuaria:hover{background:#4A2C14;color:#fff}
+.sec-pecuaria .campo input,.sec-pecuaria .campo select{border-color:#CDB59A}
+.sec-pecuaria .campo input:focus,.sec-pecuaria .campo select:focus{border-color:#7A4A24;box-shadow:0 0 0 3px rgba(122,74,36,.2)}

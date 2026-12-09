@@ -1,0 +1,49 @@
+{
+  "slug": "ganho-de-peso-gmd",
+  "ordem": 3,
+  "secao": "pecuaria",
+  "calc": "ganhopeso",
+  "titulo": "Calculadora de ganho de peso diário (GMD) e dias até o abate",
+  "h1": "Ganho de peso diário e dias até o abate",
+  "descricao": "Calcule o ganho médio diário (GMD) do gado entre duas pesagens e quantos dias faltam para o lote chegar ao peso de abate.",
+  "resumoCurto": "Ganho médio diário e previsão de abate.",
+  "campos": [
+    {
+      "id": "pesoInicial",
+      "rotulo": "Peso na primeira pesagem",
+      "unidade": "kg"
+    },
+    {
+      "id": "pesoAtual",
+      "rotulo": "Peso na última pesagem",
+      "unidade": "kg"
+    },
+    {
+      "id": "dias",
+      "rotulo": "Dias entre as pesagens",
+      "unidade": "dias"
+    },
+    {
+      "id": "pesoAlvo",
+      "rotulo": "Peso de abate desejado",
+      "unidade": "kg",
+      "padrao": 540
+    }
+  ],
+  "exemplo": [
+    "O lote pesava 300 kg e, 150 dias depois, 390 kg. A meta de abate é 444 kg.",
+    "GMD = (390 − 300) ÷ 150 = 0,6 kg por dia.",
+    "Faltam 444 − 390 = 54 kg. Dias até o abate = 54 ÷ 0,6 = 90 dias."
+  ],
+  "explicacao": [
+    "O ganho médio diário (GMD) mostra quantos quilos o animal ganha por dia. É o principal número para saber se a engorda vai bem.",
+    "A previsão de abate supõe que o lote continue ganhando no mesmo ritmo. Na seca, o ganho costuma cair.",
+    "Use o peso médio do lote, pesado sempre do mesmo jeito (de preferência com jejum)."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}
