@@ -59,7 +59,7 @@ footer a{color:var(--suave);margin-right:14px}
 /* lista de calculadoras: um painel só, linhas grandes de tocar */
 .lista{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
 .lista li+li{border-top:1px solid #E3ECE2}
-.ferr{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:inherit;min-height:76px}
+.ferr{display:flex;align-items:flex-start;gap:16px;padding:16px 18px;text-decoration:none;color:inherit;min-height:76px}
 .ferr:hover{background:#F2F7EF}
 .ferr .ic{flex:none;color:var(--verde);background:#E7F2E4;border-radius:12px;padding:8px;width:46px;height:46px}
 .ferr strong{display:block;color:var(--verde-esc);font-size:1.08rem}
