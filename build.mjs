@@ -127,7 +127,7 @@ const IC = {
   adubacao: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V5h8v3M9.5 13h5"/>',
 };
 const icone = (calc) => `<svg class="ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[calc] || ''}</svg>`;
-const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<span class="txt"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></span></a></li>`;
+const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<span class="txt"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></span><svg class="seta" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`;
 
 function paginaInicial() {
   const corpo = `

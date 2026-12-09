@@ -88,3 +88,24 @@ body.sec-pecuaria .hero{background-color:#4A2C14}
 .porta-pecuaria{background:#7A4A24}.porta-pecuaria:hover{background:#4A2C14;color:#fff}
 .sec-pecuaria .campo input,.sec-pecuaria .campo select{border-color:#CDB59A}
 .sec-pecuaria .campo input:focus,.sec-pecuaria .campo select:focus{border-color:#7A4A24;box-shadow:0 0 0 3px rgba(122,74,36,.2)}
+
+/* reações ao passar o mouse (e ao focar pelo teclado) */
+.ferr{position:relative;transition:background-color .2s ease}
+.ferr .ic{transition:background-color .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.ferr .txt{flex:1}
+.ferr .seta{flex:none;align-self:center;color:var(--verde);opacity:0;transform:translateX(-8px);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.ferr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--verde);transform:scaleY(0);transform-origin:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ferr:hover .ic,.ferr:focus-visible .ic{background:var(--verde);color:#fff;transform:scale(1.08) rotate(-4deg)}
+.ferr:hover .seta,.ferr:focus-visible .seta{opacity:1;transform:none}
+.ferr:hover::before,.ferr:focus-visible::before{transform:scaleY(1)}
+.porta{position:relative;overflow:hidden;background-image:repeating-linear-gradient(-12deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px);background-size:200% 200%;background-position:0 0;transition:background-position 1.2s ease,background-color .2s ease}
+.porta:hover,.porta:focus-visible{background-position:100% 0}
+.porta em{transition:background-color .2s ease,transform .2s ease}
+.porta:hover em,.porta:focus-visible em{background:rgba(255,255,255,.28);transform:translateX(4px)}
+button.calcular{transition:background-color .15s ease,transform .1s ease,box-shadow .2s ease}
+button.calcular:hover{box-shadow:0 6px 16px rgba(20,60,30,.22)}
+button.calcular:active{transform:scale(.97)}
+.resultado.on{animation:surge .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ferr .ic,.ferr .seta,.ferr::before,.porta,.porta em,button.calcular{transition:none}.resultado.on{animation:none}}
+@media(hover:none){.ferr .seta{opacity:.5;transform:none}}
