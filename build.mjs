@@ -124,6 +124,7 @@ const IC = {
   lotacao: '<path d="M3 19h18"/><path d="M5 19v-6l4-3 4 3v6M15 19v-4l3-2 3 2"/>',
   ganhopeso: '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',
   custoarroba: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M8 15h3"/>',
+  frete: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
   adubacao: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V5h8v3M9.5 13h5"/>',
 };
 const icone = (calc) => `<svg class="ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[calc] || ''}</svg>`;

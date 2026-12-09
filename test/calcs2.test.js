@@ -50,3 +50,9 @@ test('custo da arroba: 100 cab, +150 kg, 50%, R$ 150.000 → 500 @ e R$ 300/@', 
   const r = custoA.calcula({ cabecas: 100, ganhoKg: 150, rendimento: 50, custoTotal: 150000 });
   perto(r.resultado.arrobas, 500); perto(r.resultado.custoArroba, 300);
 });
+import * as frete from '../src/calc/frete.js';
+test('frete: R$ 150/t → R$ 9/saca; preço 120 → líquido 111 (7,5%)', () => {
+  const r = frete.calcula({ freteTon: 150, precoSaca: 120 });
+  perto(r.resultado.freteSaca, 9); perto(r.resultado.liquido, 111); perto(r.resultado.pct, 7.5);
+  assert.equal(frete.calcula({ freteTon: 0, precoSaca: 120 }).campo, 'freteTon');
+});

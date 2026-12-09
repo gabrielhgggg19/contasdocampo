@@ -1,0 +1,22 @@
+{ "slug": "frete-por-saca", "ordem": 14, "secao": "lavoura", "calc": "frete",
+  "titulo": "Calculadora de frete por saca: quanto o frete tira do preço do grão",
+  "h1": "Frete por saca",
+  "descricao": "Converta o frete de grãos cobrado em reais por tonelada para reais por saca de 60 kg e veja quanto sobra do preço depois de pagar o transporte.",
+  "resumoCurto": "Frete por tonelada convertido em R$ por saca.",
+  "campos": [
+    { "id": "freteTon", "rotulo": "Frete cobrado", "unidade": "R$ por tonelada", "ajuda": "Valor que a transportadora ou o comprador cobra por tonelada transportada." },
+    { "id": "precoSaca", "rotulo": "Preço da saca", "unidade": "R$", "ajuda": "Preço oferecido pela saca de 60 kg." }
+  ],
+  "exemplo": [
+    "O frete até o armazém custa R$ 150 por tonelada e a soja está a R$ 120 a saca.",
+    "Cada tonelada tem 1.000 ÷ 60 = 16,67 sacas. Frete por saca = 150 × 60 ÷ 1.000 = R$ 9.",
+    "Sobram R$ 111 por saca depois do frete, que leva 7,5% do preço."
+  ],
+  "explicacao": [
+    "O frete de grãos costuma ser cobrado por tonelada, mas o produtor negocia o preço por saca. Por isso é útil ver os dois na mesma unidade.",
+    "A conta multiplica o frete por tonelada por 60 (os quilos de uma saca) e divide por 1.000 (os quilos de uma tonelada).",
+    "Compare propostas de compradores em lugares diferentes pelo preço que sobra depois do frete, não só pelo preço da saca."
+  ],
+  "fontes": [
+    { "nome": "ESALQ-LOG — Sistema de Informações de Fretes (SIFRECA)", "url": "https://esalqlog.esalq.usp.br/sifreca" }
+  ] }
