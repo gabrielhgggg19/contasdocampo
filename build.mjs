@@ -133,7 +133,7 @@ const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<s
 function paginaInicial() {
   const corpo = `
 ${Object.entries(SECOES).map(([k, v]) => `<section class="sec-${k} bloco">
-<a class="porta porta-${k}" href="/${k}/" id="${k}"><strong>${v.nome}</strong><span>${v.texto}</span><em>Ver as ${ferramentas.filter((t) => t.secao === k).length} calculadoras da ${v.nome.toLowerCase()}</em></a>
+<a class="porta porta-${k}" href="/${k}/" id="${k}"><strong>${v.nome}</strong><span>${v.texto}</span><em>Ver as ${ferramentas.filter((t) => t.secao === k).length} calculadoras</em></a>
 <ul class="lista">${ferramentas.filter((t) => t.secao === k).map(cartao).join('')}</ul></section>`).join('\n')}`;
   const hero = `<section class="hero"><div class="wrap">
 <h1>As contas do campo, feitas na hora</h1>

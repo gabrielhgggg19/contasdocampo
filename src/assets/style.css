@@ -110,3 +110,17 @@ button.calcular:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.ferr .ic,.ferr .seta,.ferr::before,.porta,.porta em,button.calcular{transition:none}.resultado.on{animation:none}}
 @media(hover:none){.ferr .seta{opacity:.5;transform:none}}
 @media(hover:none){.ferr:active{background:#EDF5EA}.ferr:active .ic{background:var(--verde);color:#fff;transform:scale(.96)}.ferr:active::before{transform:scaleY(1)}}
+/* fotos de fundo nos banners das seções */
+.porta{isolation:isolate}
+.porta::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.porta::after{content:"";position:absolute;inset:0;z-index:-1}
+.porta-lavoura::before{background-image:url(/lavoura.webp)}
+.porta-lavoura::after{background:linear-gradient(90deg,rgba(18,58,30,.92) 0%,rgba(18,58,30,.72) 45%,rgba(18,58,30,.25) 100%)}
+.porta-pecuaria::before{background-image:url(/pecuaria.webp);background-position:center 45%}
+.porta-pecuaria::after{background:linear-gradient(90deg,rgba(60,34,14,.93) 0%,rgba(60,34,14,.74) 45%,rgba(60,34,14,.25) 100%)}
+.porta{min-height:200px;display:flex;flex-direction:column;justify-content:center;padding:28px 26px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.porta span{max-width:46ch}
+.porta em{align-self:flex-start;text-shadow:none}
+.porta:hover::before,.porta:focus-visible::before{transform:scale(1.06)}
+@media(max-width:640px){.porta::after{background:linear-gradient(0deg,rgba(18,58,30,.92),rgba(18,58,30,.6))}.porta-pecuaria::after{background:linear-gradient(0deg,rgba(60,34,14,.93),rgba(60,34,14,.6))}}
+@media(prefers-reduced-motion:reduce){.porta::before{transition:none}}
