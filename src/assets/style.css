@@ -109,3 +109,4 @@ button.calcular:active{transform:scale(.97)}
 @keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ferr .ic,.ferr .seta,.ferr::before,.porta,.porta em,button.calcular{transition:none}.resultado.on{animation:none}}
 @media(hover:none){.ferr .seta{opacity:.5;transform:none}}
+@media(hover:none){.ferr:active{background:#EDF5EA}.ferr:active .ic{background:var(--verde);color:#fff;transform:scale(.96)}.ferr:active::before{transform:scaleY(1)}}
