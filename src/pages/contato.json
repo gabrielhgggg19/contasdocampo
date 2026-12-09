@@ -1,0 +1,5 @@
+{ "slug": "contato", "h1": "Contato", "descricao": "Fale com o {site}: sugestões de calculadoras, correções e parcerias.",
+  "paragrafos": [
+    "Quer sugerir uma calculadora, avisar sobre um erro ou propor uma parceria? Escreva para: {email}.",
+    "Respondemos em até alguns dias úteis."
+  ] }

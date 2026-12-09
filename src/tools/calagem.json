@@ -1,0 +1,30 @@
+{ "slug": "calculadora-de-calagem", "ordem": 2, "calc": "calagem",
+  "titulo": "Calculadora de calagem: quanto calcário por hectare (saturação por bases)",
+  "h1": "Calculadora de calagem",
+  "descricao": "Calcule quantas toneladas de calcário por hectare aplicar pelo método da saturação por bases, com os dados da sua análise de solo e o PRNT do calcário.",
+  "resumoCurto": "Toneladas de calcário por hectare pela análise de solo.",
+  "campos": [
+    { "id": "V1", "rotulo": "Saturação por bases atual (V1)", "unidade": "%", "ajuda": "Está na análise de solo como V% ou V." },
+    { "id": "V2", "rotulo": "Saturação por bases desejada (V2)", "unidade": "%", "padrao": 60, "ajuda": "Depende da cultura e da região. No Cerrado, a Embrapa usa 50% para a maioria dos grãos; outras tabelas indicam 60 a 70%." },
+    { "id": "T", "rotulo": "CTC a pH 7 (T)", "unidade": "cmolc/dm³", "ajuda": "Na análise aparece como T ou CTC. Se estiver em mmolc/dm³, divida por 10." },
+    { "id": "PRNT", "rotulo": "PRNT do calcário", "unidade": "%", "padrao": 80, "ajuda": "Vem na embalagem ou na nota do calcário." },
+    { "id": "areaHa", "rotulo": "Área", "unidade": "hectares", "padrao": 1 }
+  ],
+  "exemplo": [
+    "Análise de solo com V1 = 30% e T = 8 cmolc/dm³. A meta é V2 = 60% e o calcário tem PRNT 80%.",
+    "NC = (60 − 30) × 8 ÷ 80 = 240 ÷ 80 = 3 toneladas por hectare.",
+    "Em 10 hectares, são 30 toneladas de calcário."
+  ],
+  "explicacao": [
+    "A calagem corrige a acidez do solo e fornece cálcio e magnésio. O método da saturação por bases calcula quanto calcário é preciso para levar o V% do solo do valor atual (V1) até o valor desejado para a cultura (V2).",
+    "A fórmula é NC (t/ha) = (V2 − V1) × T ÷ PRNT, com T em cmolc/dm³ e V e PRNT em porcentagem. Ela vale para corrigir a camada de 0 a 20 cm.",
+    "O PRNT mede a eficiência do calcário. Quanto menor o PRNT, mais produto é preciso para o mesmo efeito.",
+    "Se o V% atual já for igual ou maior que o desejado, o solo não precisa de calcário."
+  ],
+  "faq": [
+    { "p": "Qual V2 usar para soja?", "r": "Depende da região e da tabela usada. No Cerrado, a Embrapa considera 50% suficiente para a maioria das culturas anuais. Em São Paulo e no Paraná, é comum usar 60 a 70%. Siga a recomendação do agrônomo da sua região." },
+    { "p": "A análise traz a CTC em mmolc/dm³. E agora?", "r": "Divida por 10 para converter para cmolc/dm³ antes de usar na calculadora." }
+  ],
+  "fontes": [
+    { "nome": "Embrapa Cerrados — Alternativas para determinação da necessidade de calagem (Circular Técnica 27)", "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/548579/1/cirtec27.pdf" }
+  ] }

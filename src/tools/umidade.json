@@ -1,0 +1,32 @@
+{ "slug": "desconto-umidade-graos", "ordem": 3, "calc": "umidade",
+  "titulo": "Calculadora de desconto por umidade e impureza de grãos (soja e milho)",
+  "h1": "Desconto por umidade e impureza",
+  "descricao": "Veja quantos quilos serão descontados na venda da soja ou do milho por umidade e impureza acima do padrão, e qual o peso líquido em sacas.",
+  "resumoCurto": "Peso líquido e quilos descontados na entrega dos grãos.",
+  "campos": [
+    { "id": "pesoKg", "rotulo": "Peso bruto", "unidade": "kg", "ajuda": "Peso da carga na balança." },
+    { "id": "umidade", "rotulo": "Umidade do grão", "unidade": "%" },
+    { "id": "umidadePadrao", "rotulo": "Umidade padrão", "unidade": "%", "padrao": 14, "ajuda": "14% para soja e milho; 13% para trigo (padrões do Ministério da Agricultura)." },
+    { "id": "impureza", "rotulo": "Impureza", "unidade": "%", "padrao": 0 },
+    { "id": "impurezaPadrao", "rotulo": "Limite de impureza", "unidade": "%", "padrao": 1, "ajuda": "Percentual tolerado sem desconto. Confira no contrato ou com o armazém." }
+  ],
+  "exemplo": [
+    "Uma carga de 10.000 kg de soja chegou com 18% de umidade e 1% de impureza. O padrão é 14% de umidade e 1% de impureza.",
+    "Como a impureza está no limite, não há desconto por ela.",
+    "Peso corrigido = 10.000 × (100 − 18) ÷ (100 − 14) = 10.000 × 82 ÷ 86 = 9.534,88 kg.",
+    "O desconto é de 465 kg (4,65%), e a carga vale 158,9 sacas de 60 kg."
+  ],
+  "explicacao": [
+    "Grão úmido pesa mais por causa da água. Na entrega, o armazém calcula quanto o grão pesaria seco até a umidade padrão e paga só por esse peso.",
+    "A conta da umidade é: peso corrigido = peso × (100 − umidade do grão) ÷ (100 − umidade padrão). Ela só se aplica quando a umidade está acima do padrão.",
+    "A impureza acima do limite é descontada antes, na mesma proporção do excesso.",
+    "Muitos armazéns somam ainda uma quebra técnica pela secagem e pela movimentação. Esse valor varia e não está incluído aqui: confira a tabela do seu armazém."
+  ],
+  "faq": [
+    { "p": "Qual a umidade padrão da soja?", "r": "14%, pelo padrão oficial de classificação da soja do Ministério da Agricultura (Instrução Normativa nº 11/2007)." },
+    { "p": "Por que o armazém descontou mais do que a calculadora?", "r": "Provavelmente por quebra técnica de secagem, taxa de recepção ou descontos por grãos avariados, que dependem da tabela de cada armazém." }
+  ],
+  "fontes": [
+    { "nome": "Ministério da Agricultura — Regulamento Técnico da Soja (IN nº 11/2007)", "url": "https://www.idrparana.pr.gov.br/sites/iapar/arquivos_restritos/files/documento/2020-07/soja_in_11_07.pdf" },
+    { "nome": "Inmetro — umidade máxima por grão nos padrões oficiais", "url": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-de-resultado-regulatorio/2025/medidor-de-umidade-de-graos/anexo-iii-nt_902025_sefiqdgtecdimel.pdf" }
+  ] }

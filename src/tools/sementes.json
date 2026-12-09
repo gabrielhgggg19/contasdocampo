@@ -1,0 +1,25 @@
+{ "slug": "calculadora-sementes-por-metro", "ordem": 5, "calc": "sementes",
+  "titulo": "Calculadora de sementes por metro e kg de sementes por hectare",
+  "h1": "Calculadora de sementes por metro",
+  "descricao": "Calcule quantas sementes por metro regular na plantadeira e quantos quilos de semente comprar por hectare, a partir da população desejada, do espaçamento, da germinação e do peso de mil sementes.",
+  "resumoCurto": "Regulagem da plantadeira e kg de sementes por hectare.",
+  "campos": [
+    { "id": "populacaoHa", "rotulo": "População desejada", "unidade": "plantas/ha", "padrao": 300000, "ajuda": "Na soja, costuma ficar entre 200 mil e 400 mil plantas por hectare, conforme a cultivar." },
+    { "id": "espacamentoCm", "rotulo": "Espaçamento entre linhas", "unidade": "cm", "padrao": 50 },
+    { "id": "germinacao", "rotulo": "Germinação do lote", "unidade": "%", "padrao": 85, "ajuda": "Está no boletim de análise da semente." },
+    { "id": "pms", "rotulo": "Peso de mil sementes (PMS)", "unidade": "g", "padrao": 160, "ajuda": "Na soja, varia de 140 g a 220 g conforme o lote. Vem na embalagem." }
+  ],
+  "exemplo": [
+    "Meta de 300.000 plantas/ha, espaçamento de 50 cm, germinação de 80% e PMS de 160 g.",
+    "Plantas por metro: 300.000 × 0,5 ÷ 10.000 = 15.",
+    "Sementes por metro: 15 ÷ 0,80 = 18,75.",
+    "Sementes por hectare: 300.000 ÷ 0,80 = 375.000. Em peso: 375.000 × 160 g ÷ 1.000.000 = 60 kg/ha."
+  ],
+  "explicacao": [
+    "Nem toda semente vira planta. Por isso a quantidade semeada é a população desejada dividida pela germinação do lote.",
+    "Para regular a plantadeira, a população por hectare vira plantas por metro de linha: multiplique pelo espaçamento em metros e divida por 10.000.",
+    "O peso de mil sementes transforma o número de sementes em quilos, para saber quanto comprar. Muitos técnicos ainda acrescentam uma margem de segurança de 5 a 10% para perdas no campo."
+  ],
+  "fontes": [
+    { "nome": "Embrapa Soja", "url": "https://www.embrapa.br/soja" }
+  ] }

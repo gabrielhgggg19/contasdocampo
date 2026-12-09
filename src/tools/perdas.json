@@ -1,0 +1,51 @@
+{
+  "slug": "perdas-na-colheita",
+  "ordem": 8,
+  "calc": "perdas",
+  "titulo": "Calculadora de perdas na colheita de soja (sacas por hectare)",
+  "h1": "Calculadora de perdas na colheita",
+  "descricao": "Conte os grãos caídos atrás da colhedora numa área conhecida e descubra quantas sacas por hectare estão ficando no chão. A Embrapa considera tolerável até 1 saca por hectare.",
+  "resumoCurto": "Sacas por hectare perdidas atrás da colhedora.",
+  "campos": [
+    {
+      "id": "graos",
+      "rotulo": "Grãos contados",
+      "unidade": "unidades",
+      "ajuda": "Junte todos os grãos e vagens debulhadas dentro da armação."
+    },
+    {
+      "id": "areaM2",
+      "rotulo": "Área da armação",
+      "unidade": "m²",
+      "padrao": 2,
+      "ajuda": "A Embrapa recomenda 2 m² (por exemplo, 0,5 m × 4 m)."
+    },
+    {
+      "id": "peso100",
+      "rotulo": "Peso de 100 grãos",
+      "unidade": "g",
+      "padrao": 15.6,
+      "ajuda": "Para soja, a Embrapa usa 15,6 g. Se souber o PMS, divida por 10."
+    }
+  ],
+  "exemplo": [
+    "Foram contados 80 grãos numa armação de 2 m². O peso de 100 grãos é 15,6 g.",
+    "Grãos por m²: 80 ÷ 2 = 40. Em peso: 40 × 0,156 g = 6,24 g/m².",
+    "Por hectare: 6,24 × 10 = 62,4 kg, ou cerca de 1,04 saca de 60 kg. Fica um pouco acima do tolerável de 1 saca por hectare, então vale revisar a regulagem da colhedora."
+  ],
+  "explicacao": [
+    "A Embrapa Soja usa como referência que 40 grãos por metro quadrado correspondem a cerca de 1 saca de 60 kg por hectare, com 100 grãos pesando 15,6 g.",
+    "Cada grama por metro quadrado equivale a 10 kg por hectare. A calculadora converte os grãos contados em peso e depois em sacas.",
+    "Perdas acima de 1 saca por hectare indicam desperdício. A maior parte costuma ocorrer na plataforma de corte, por isso vale revisar velocidade, molinete e altura de corte."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Soja — Determinação das perdas de grãos na colheita de soja usando o Copo Medidor da Embrapa (Comunicado Técnico 102)",
+      "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1143639/1/Com-Tec-102-manual-copo-medidor-2022.pdf"
+    },
+    {
+      "nome": "Embrapa — 40 anos do Copo Medidor (parâmetros de cálculo)",
+      "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1148199/1/CBSoja-2022-45.pdf"
+    }
+  ]
+}

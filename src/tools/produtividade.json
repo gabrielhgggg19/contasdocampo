@@ -1,0 +1,30 @@
+{
+  "slug": "produtividade-sacas-por-hectare",
+  "ordem": 1,
+  "calc": "produtividade",
+  "titulo": "Calculadora de produtividade: sacas por hectare (sc/ha)",
+  "h1": "Calculadora de sacas por hectare",
+  "descricao": "Descubra a produtividade da lavoura em sacas por hectare a partir do total colhido e da área. Vale para soja, milho, trigo e outros grãos vendidos em sacas de 60 kg.",
+  "resumoCurto": "Produtividade da lavoura em sc/ha e kg/ha.",
+  "campos": [
+    { "id": "producaoKg", "rotulo": "Produção colhida", "unidade": "kg", "ajuda": "Peso total colhido no talhão. Se tiver em toneladas, multiplique por 1.000." },
+    { "id": "areaHa", "rotulo": "Área colhida", "unidade": "hectares", "ajuda": "Área do talhão em hectares." }
+  ],
+  "exemplo": [
+    "Um produtor colheu 360.000 kg de soja em 100 hectares.",
+    "Produtividade em kg por hectare: 360.000 ÷ 100 = 3.600 kg/ha.",
+    "Em sacas de 60 kg: 3.600 ÷ 60 = 60 sacas por hectare."
+  ],
+  "explicacao": [
+    "Produtividade é quanto a lavoura rendeu por unidade de área. No Brasil, grãos como soja e milho são comercializados em sacas de 60 kg, por isso a medida mais usada é sacas por hectare (sc/ha).",
+    "A conta tem dois passos: dividir o peso colhido pela área, para ter kg/ha, e depois dividir por 60, para ter sc/ha.",
+    "Para comparar talhões ou safras de forma justa, use o peso já corrigido para a umidade padrão de comercialização (14% para soja e milho). Use a calculadora de desconto por umidade para fazer essa correção."
+  ],
+  "faq": [
+    { "p": "Uma saca tem quantos quilos?", "r": "Para soja, milho e trigo, a saca padrão de comercialização tem 60 kg. É a medida usada pela Conab nos levantamentos de safra." },
+    { "p": "Como converter toneladas por hectare em sacas por hectare?", "r": "Multiplique as toneladas por 1.000 para ter quilos e divida por 60. Por exemplo, 3,6 t/ha = 3.600 kg/ha = 60 sc/ha." }
+  ],
+  "fontes": [
+    { "nome": "Conab — Acompanhamento da safra brasileira de grãos", "url": "https://www.conab.gov.br/info-agro/safras/graos" }
+  ]
+}

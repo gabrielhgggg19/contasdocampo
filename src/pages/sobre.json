@@ -1,0 +1,7 @@
+{ "slug": "sobre", "h1": "Sobre o {site}", "descricao": "Quem faz o {site} e de onde vêm as fórmulas das calculadoras.",
+  "paragrafos": [
+    "O {site} reúne calculadoras grátis para quem trabalha no campo: produtores, técnicos, estudantes e quem compra ou vende grãos.",
+    "Cada calculadora usa fórmulas publicadas pela Embrapa, por universidades ou por órgãos oficiais, e a fonte aparece no fim de cada página. Antes de ir ao ar, cada cálculo é conferido com exemplos de resultado conhecido.",
+    "Os resultados são estimativas para ajudar no planejamento. Recomendações de calagem, adubação e uso de defensivos devem ser confirmadas por um engenheiro agrônomo, com base na análise de solo e na bula do produto.",
+    "Encontrou um erro ou quer sugerir uma calculadora? Fale com a gente pela página de contato."
+  ] }

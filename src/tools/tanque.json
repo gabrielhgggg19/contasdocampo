@@ -1,0 +1,24 @@
+{ "slug": "calculadora-defensivo-por-tanque", "ordem": 6, "calc": "tanque",
+  "titulo": "Calculadora de defensivo por tanque do pulverizador",
+  "h1": "Quanto produto colocar no tanque",
+  "descricao": "Calcule quanto defensivo colocar em cada tanque do pulverizador e quantos hectares cada tanque cobre, a partir da dose da bula e do volume de calda.",
+  "resumoCurto": "Produto por tanque e hectares por tanque.",
+  "campos": [
+    { "id": "dose", "rotulo": "Dose do produto", "unidade": "L ou kg por hectare", "ajuda": "A dose indicada na bula ou no receituário." },
+    { "id": "capacidade", "rotulo": "Capacidade do tanque", "unidade": "litros" },
+    { "id": "volumeCalda", "rotulo": "Volume de calda", "unidade": "litros por hectare", "ajuda": "Quanto de calda o pulverizador aplica por hectare, conforme a calibração." }
+  ],
+  "alerta": "Siga sempre a bula e o receituário agronômico, use os equipamentos de proteção e calibre o pulverizador antes de aplicar.",
+  "exemplo": [
+    "Dose de 0,5 L/ha, tanque de 2.000 litros e volume de calda de 100 L/ha.",
+    "Cada tanque cobre 2.000 ÷ 100 = 20 hectares.",
+    "Produto por tanque: 0,5 × 20 = 10 litros."
+  ],
+  "explicacao": [
+    "Primeiro, descubra quantos hectares um tanque cheio cobre: capacidade do tanque dividida pelo volume de calda por hectare.",
+    "Depois, multiplique a dose por hectare pelo número de hectares que o tanque cobre. Esse é o total de produto para misturar em cada tanque.",
+    "O volume de calda depende da calibração do pulverizador (bicos, pressão e velocidade). Se a calibração mudar, refaça a conta."
+  ],
+  "fontes": [
+    { "nome": "Ministério da Agricultura — Agrofit (consulta de bulas e doses registradas)", "url": "https://agrofit.agricultura.gov.br/agrofit_cons/principal_agrofit_cons" }
+  ] }

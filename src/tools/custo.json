@@ -1,0 +1,24 @@
+{ "slug": "custo-por-saca", "ordem": 7, "calc": "custo",
+  "titulo": "Calculadora de custo por saca e ponto de equilíbrio da lavoura",
+  "h1": "Custo por saca e ponto de equilíbrio",
+  "descricao": "Descubra quanto custa produzir cada saca, quantas sacas por hectare pagam o custo e qual o lucro ou prejuízo estimado por hectare.",
+  "resumoCurto": "Custo de cada saca, ponto de equilíbrio e lucro por hectare.",
+  "campos": [
+    { "id": "custoHa", "rotulo": "Custo total por hectare", "unidade": "R$", "ajuda": "Some sementes, adubos, defensivos, operações, arrendamento e demais despesas." },
+    { "id": "scHa", "rotulo": "Produtividade", "unidade": "sacas/ha" },
+    { "id": "precoSaca", "rotulo": "Preço de venda da saca", "unidade": "R$" }
+  ],
+  "exemplo": [
+    "Custo de R$ 5.400 por hectare, produtividade de 60 sc/ha e preço de R$ 120 por saca.",
+    "Custo por saca: 5.400 ÷ 60 = R$ 90.",
+    "Ponto de equilíbrio: 5.400 ÷ 120 = 45 sacas por hectare pagam o custo.",
+    "Lucro estimado: 60 × 120 − 5.400 = R$ 1.800 por hectare."
+  ],
+  "explicacao": [
+    "O custo por saca mostra quanto você gasta para produzir cada saca. Se o preço de venda estiver abaixo dele, a lavoura dá prejuízo.",
+    "O ponto de equilíbrio é quantas sacas por hectare você precisa colher só para pagar as despesas, ao preço informado.",
+    "Use o custo completo, incluindo arrendamento ou o custo da terra, depreciação de máquinas e juros, para ter um número realista."
+  ],
+  "fontes": [
+    { "nome": "Conab — Custos de produção agrícola", "url": "https://www.conab.gov.br/info-agro/custos-de-producao" }
+  ] }
