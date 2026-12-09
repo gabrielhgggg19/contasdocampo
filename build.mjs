@@ -15,7 +15,7 @@ const url = (slug) => `${site.url}/${slug ? slug + '/' : ''}`;
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#86EFAC" d="M12 2c-3 4-3 8 0 11 3-3 3-7 0-11Z"/><path fill="#4ADE80" d="M5 9c0 4 3 6 6.5 6.5C11 12 9 9.5 5 9Zm14 0c-4 .5-6 3-6.5 6.5C16 15 19 13 19 9Z"/><rect x="11.3" y="12" width="1.4" height="10" rx=".7" fill="#DCFCE7"/></svg>`;
 
-function layout({ titulo, descricao, slug, corpo, jsonld = [] }) {
+function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -31,6 +31,9 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [] }) {
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#14532D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 ${ld}
 </head>
@@ -39,6 +42,7 @@ ${ld}
 <a class="marca" href="/">${LOGO}${esc(site.nome)}</a>
 <nav aria-label="Principal"><a href="/#ferramentas">Calculadoras</a> <a href="/sobre/">Sobre</a></nav>
 </div></header>
+${hero}
 <main class="wrap">
 ${corpo}
 </main>
@@ -87,7 +91,7 @@ ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summa
 <p class="fonte"><strong>Fonte:</strong> ${t.fontes.map((f) => `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.nome)}</a>`).join('; ')}.</p>
 <p class="aviso">Resultado estimado, com base nas fórmulas da fonte citada. Para decisões na lavoura, confirme com um engenheiro agrônomo.</p>
 <h2>Outras calculadoras</h2>
-<div class="grade">${relacionadas.map(cartao).join('')}</div>`;
+<ul class="lista">${relacionadas.map(cartao).join('')}</ul>`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.descricao, url: url(t.slug), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Qualquer', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -97,16 +101,31 @@ ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summa
   return layout({ titulo: t.titulo, descricao: t.descricao, slug: t.slug, corpo, jsonld });
 }
 
-const cartao = (t) => `<a class="ferr" href="/${t.slug}/"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></a>`;
+const IC = {
+  produtividade: '<path d="M7 21h10l1-11H6l1 11Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  calagem: '<path d="M3 20h18"/><path d="M6 20l3-9h6l3 9"/><path d="M10 11V6h4v5"/>',
+  umidade: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>',
+  alqueire: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/>',
+  sementes: '<path d="M12 21v-8"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7Zm0 0c4 0 6-3 6-7-4 0-6 3-6 7Z"/>',
+  tanque: '<rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 7V4h6v3M5 13h14"/>',
+  custo: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/>',
+  perdas: '<circle cx="7" cy="15" r="2"/><circle cx="13" cy="18" r="2"/><circle cx="17" cy="13" r="2"/><path d="M4 8h16"/>',
+  adubacao: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V5h8v3M9.5 13h5"/>',
+};
+const icone = (calc) => `<svg class="ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[calc] || ''}</svg>`;
+const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<span class="txt"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></span></a></li>`;
 
 function paginaInicial() {
   const corpo = `
-<h1>Calculadoras grátis para o produtor rural</h1>
-<p class="lead">Contas da lavoura resolvidas em segundos, com fórmulas da Embrapa e de órgãos oficiais. Funciona no celular, sem cadastro.</p>
-<h2 id="ferramentas">Calculadoras</h2>
-<div class="grade">${ferramentas.map(cartao).join('')}</div>`;
+<h2 id="ferramentas">Escolha a conta que você quer fazer</h2>
+<ul class="lista">${ferramentas.map(cartao).join('')}</ul>`;
+  const hero = `<section class="hero"><div class="wrap">
+<h1>As contas da lavoura, feitas na hora</h1>
+<p>Calcário, adubo, sementes, umidade, custo da saca. Digite os números da sua roça e veja o resultado, com a fórmula e a fonte explicadas.</p>
+<ul class="selos"><li>Grátis e sem cadastro</li><li>Fórmulas da Embrapa e de órgãos oficiais</li><li>Feito para usar no celular</li></ul>
+</div></section>`;
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.nome, url: url(''), inLanguage: 'pt-BR' }];
-  return layout({ titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras agrícolas grátis: calagem, adubação, sacas por hectare, desconto por umidade, alqueire, sementes por metro e mais.', slug: '', corpo, jsonld });
+  return layout({ hero, titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras agrícolas grátis: calagem, adubação, sacas por hectare, desconto por umidade, alqueire, sementes por metro e mais.', slug: '', corpo, jsonld });
 }
 
 function paginaSimples(p) {

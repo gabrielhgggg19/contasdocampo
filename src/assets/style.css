@@ -1,8 +1,8 @@
 :root{
-  --verde:#15803D; --verde-esc:#14532D; --verde-claro:#F0FDF4; --borda:#CFE8D6;
+  --verde:#1F6B35; --verde-esc:#173F24; --verde-claro:#F5F8F2; --borda:#CFE8D6;
   --terra:#A16207; --texto:#1F2A24; --suave:#3F4D46; --card:#FFFFFF; --erro:#B91C1C;
   --raio:12px; --sombra:0 1px 2px rgba(20,83,45,.06),0 4px 16px rgba(20,83,45,.06);
-  --fonte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fonte:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -19,7 +19,7 @@ header.topo nav a{color:#DCFCE7;text-decoration:none;font-size:.95rem;padding:10
 main{padding:20px 0 40px}
 .migalha{font-size:1rem;color:var(--suave);margin:0 0 8px}
 .migalha a{color:var(--suave)}
-h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:var(--verde-esc)}
+h1{font-size:2.1rem;line-height:1.15;margin:8px 0 10px;color:var(--verde-esc);letter-spacing:-.01em}
 h2{font-size:1.45rem;margin:32px 0 8px;color:var(--verde-esc)}
 .lead{color:var(--suave);margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px}
@@ -40,15 +40,28 @@ button.calcular:hover{background:var(--verde-esc)}
 @media(min-width:640px){form.calc{grid-template-columns:1fr 1fr} form.calc .full{grid-column:1/-1}}
 .aviso{font-size:1rem;background:#FFFBEB;border:1px solid #F5D78E;border-radius:10px;padding:12px 14px;margin-top:16px}
 .fonte{font-size:1rem;color:var(--suave)}
-.grade{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:640px){.grade{grid-template-columns:1fr 1fr}}
-.ferr{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra);transition:border-color .15s,transform .15s}
-.ferr:hover{border-color:var(--verde);transform:translateY(-1px)}
-.ferr strong{display:block;color:var(--verde-esc);margin-bottom:4px}
-.ferr span{color:var(--suave);font-size:1rem}
 details{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:12px 14px;margin:8px 0}
 summary{font-weight:600;cursor:pointer}
 footer{background:#fff;border-top:1px solid var(--borda);padding:24px 0;font-size:1rem;color:var(--suave)}
 footer a{color:var(--suave);margin-right:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .resultado .usados{font-size:.95rem;color:var(--suave);margin-top:10px;border-top:1px solid #B7E4C7;padding-top:8px}
+
+/* faixa de abertura: linhas de plantio */
+.hero{background:var(--verde-esc);color:#F2F7EE;padding:28px 0 34px;
+  background-image:repeating-linear-gradient(-12deg,rgba(255,255,255,.045) 0 2px,transparent 2px 26px)}
+.hero h1{color:#fff;font-size:2.3rem;max-width:18ch;margin:0 0 12px}
+.hero p{max-width:60ch;margin:0 0 16px;font-size:1.08rem;color:#DDEBD8}
+.selos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:.98rem}
+.selos li{display:flex;align-items:center;gap:8px}
+.selos li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:#7FC48F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173F24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(min-width:760px){.hero{padding:44px 0 50px}.hero h1{font-size:3rem}}
+/* lista de calculadoras: um painel só, linhas grandes de tocar */
+.lista{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+.lista li+li{border-top:1px solid #E3ECE2}
+.ferr{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:inherit;min-height:76px}
+.ferr:hover{background:#F2F7EF}
+.ferr .ic{flex:none;color:var(--verde);background:#E7F2E4;border-radius:12px;padding:8px;width:46px;height:46px}
+.ferr strong{display:block;color:var(--verde-esc);font-size:1.08rem}
+.ferr .txt span{display:block;color:var(--suave);font-size:1rem;line-height:1.4;margin-top:2px}
+@media(min-width:900px){.lista{display:grid;grid-template-columns:1fr 1fr}.lista li:nth-child(n+3){border-top:1px solid #E3ECE2}.lista li:nth-child(2){border-top:0}.lista li:nth-child(odd){border-right:1px solid #E3ECE2}}
