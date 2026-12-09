@@ -17,7 +17,7 @@ export const SECOES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (slug) => `${site.url}/${slug ? slug + '/' : ''}`;
 
-const LOGO = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#86EFAC" d="M12 2c-3 4-3 8 0 11 3-3 3-7 0-11Z"/><path fill="#4ADE80" d="M5 9c0 4 3 6 6.5 6.5C11 12 9 9.5 5 9Zm14 0c-4 .5-6 3-6.5 6.5C16 15 19 13 19 9Z"/><rect x="11.3" y="12" width="1.4" height="10" rx=".7" fill="#DCFCE7"/></svg>`;
+const LOGO = `<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F5F8F2"/><circle cx="17" cy="18" r="7" fill="#1F6B35" opacity=".5"/><rect x="12" y="36" width="10" height="12" rx="3" fill="#1F6B35" opacity=".6"/><rect x="27" y="29" width="10" height="18" rx="3" fill="#1F6B35" opacity=".85"/><rect x="42" y="23" width="10" height="24" rx="3" fill="#1F6B35"/><path d="M47 23C47 16.5 42.5 12.5 36.5 12.5C37 18 41.5 22.5 47 23Z" fill="#1F6B35"/><path d="M47 23C47 15.5 51.5 10.5 57 10.5C56.5 17 52.5 21.5 47 23Z" fill="#1F6B35"/><path d="M6 51Q32 43 58 51" stroke="#1F6B35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 57.5Q32 51 55 57.5" stroke="#1F6B35" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`;
 
 function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao = 'lavoura' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
