@@ -95,7 +95,14 @@ function paginaFerramenta(t) {
   const relacionadas = ferramentas.filter((x) => x.slug !== t.slug && x.secao === t.secao).slice(0, 4);
   const sec = SECOES[t.secao];
   const faq = (t.faq || []);
-  const corpo = `
+  const daSecao = ferramentas.filter((x) => x.secao === t.secao);
+  const outra = Object.entries(SECOES).find(([k]) => k !== t.secao);
+  const lado = `<aside class="lado" aria-label="Calculadoras da ${sec.nome.toLowerCase()}">
+<p class="lado-tit">Calculadoras da ${sec.nome.toLowerCase()}</p>
+<ul>${daSecao.map((x) => `<li><a href="/${x.slug}/"${x.slug === t.slug ? ' aria-current="page"' : ''}>${icone(x.calc)}<span>${esc(x.h1)}</span></a></li>`).join('')}</ul>
+${outra ? `<a class="lado-outra" href="/${outra[0]}/">Ver calculadoras da ${outra[1].nome.toLowerCase()}</a>` : ''}
+</aside>`;
+  const corpo = `<div class="pagina"><div class="principal">
 <p class="migalha"><a href="/">Início</a> › <a href="/${t.secao}/">${sec.nome}</a> › ${esc(t.h1)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.descricao)}</p>
@@ -114,8 +121,9 @@ ${t.explicacao.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n')}` : ''}
 <p class="fonte"><strong>Fonte:</strong> ${t.fontes.map((f) => `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.nome)}</a>`).join('; ')}.</p>
 <p class="aviso">Resultado estimado, com base nas fórmulas da fonte citada. Para decisões na lavoura, confirme com um engenheiro agrônomo.</p>
-<h2>Outras calculadoras da ${sec.nome.toLowerCase()}</h2>
-<ul class="lista">${relacionadas.map(cartao).join('')}</ul>`;
+<div class="so-cel"><h2>Outras calculadoras da ${sec.nome.toLowerCase()}</h2>
+<ul class="lista">${relacionadas.map(cartao).join('')}</ul></div>
+</div>${lado}</div>`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, description: t.descricao, url: url(t.slug), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Qualquer', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
