@@ -1,0 +1,44 @@
+{
+  "slug": "custo-do-litro-de-leite",
+  "ordem": 7,
+  "secao": "pecuaria",
+  "calc": "leite",
+  "titulo": "Custo do litro de leite: calculadora de custo e lucro",
+  "h1": "Custo do litro de leite",
+  "descricao": "Descubra quanto custa produzir cada litro de leite e quanto sobra por mês, a partir da produção diária, do custo mensal e do preço pago pelo laticínio.",
+  "resumoCurto": "Custo por litro e quanto sobra no mês.",
+  "campos": [
+    {
+      "id": "litrosDia",
+      "rotulo": "Produção por dia",
+      "unidade": "litros"
+    },
+    {
+      "id": "custoMes",
+      "rotulo": "Custo total do mês",
+      "unidade": "R$",
+      "ajuda": "Ração, sal, remédios, energia, mão de obra e demais despesas do mês."
+    },
+    {
+      "id": "precoLitro",
+      "rotulo": "Preço pago por litro",
+      "unidade": "R$"
+    }
+  ],
+  "exemplo": [
+    "A fazenda produz 500 litros por dia, gasta R$ 30.000 por mês e recebe R$ 2,50 por litro.",
+    "Litros no mês = 500 × 30 = 15.000. Custo por litro = 30.000 ÷ 15.000 = R$ 2,00.",
+    "Sobra = (2,50 − 2,00) × 15.000 = R$ 7.500 por mês."
+  ],
+  "explicacao": [
+    "O custo por litro é o número mais importante da atividade leiteira: ele mostra se o preço pago pelo laticínio cobre a produção.",
+    "A conta usa um mês de 30 dias. Se a produção muda muito no mês, use a média.",
+    "Para saber o lucro de verdade, inclua também a depreciação de máquinas e instalações no custo do mês."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Leite",
+      "url": "https://www.embrapa.br/gado-de-leite"
+    }
+  ]
+}

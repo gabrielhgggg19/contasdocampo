@@ -1,0 +1,64 @@
+{
+  "slug": "calculadora-de-silagem",
+  "ordem": 10,
+  "secao": "pecuaria",
+  "calc": "silagem",
+  "titulo": "Calculadora de silagem: quantas toneladas e hectares plantar",
+  "h1": "Calculadora de silagem",
+  "descricao": "Calcule quantas toneladas de silagem o rebanho vai precisar no período e quantos hectares plantar, já contando as perdas no silo.",
+  "resumoCurto": "Toneladas de silagem e hectares a plantar.",
+  "campos": [
+    {
+      "id": "cabecas",
+      "rotulo": "Número de animais",
+      "unidade": "cabeças"
+    },
+    {
+      "id": "consumoKg",
+      "rotulo": "Silagem por animal",
+      "unidade": "kg/dia",
+      "padrao": 25,
+      "ajuda": "Quanto de silagem cada animal come por dia na dieta."
+    },
+    {
+      "id": "dias",
+      "rotulo": "Período de trato",
+      "unidade": "dias",
+      "padrao": 120
+    },
+    {
+      "id": "perdas",
+      "rotulo": "Perdas no silo",
+      "unidade": "%",
+      "padrao": 15,
+      "ajuda": "Perdas na fermentação, no topo e na retirada. Costuma ficar entre 10% e 20%."
+    },
+    {
+      "id": "produtividade",
+      "rotulo": "Produtividade da lavoura",
+      "unidade": "t/ha",
+      "padrao": 40,
+      "ajuda": "Milho para silagem costuma dar de 35 a 50 toneladas por hectare."
+    }
+  ],
+  "exemplo": [
+    "50 animais comendo 25 kg de silagem por dia, durante 120 dias, com 15% de perdas e lavoura de 40 t/ha.",
+    "Consumo = 50 × 25 × 120 = 150.000 kg = 150 t. Com perdas: 150 ÷ 0,85 = 176,5 t.",
+    "Área = 176,5 ÷ 40 = 4,4 hectares."
+  ],
+  "explicacao": [
+    "A conta soma o que o rebanho vai comer no período e acrescenta o que se perde no silo.",
+    "Silo bem compactado e bem vedado perde menos, e você precisa plantar menos área.",
+    "Plante uma pequena sobra de área: a produtividade muda com a chuva do ano."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    },
+    {
+      "nome": "Embrapa Gado de Leite",
+      "url": "https://www.embrapa.br/gado-de-leite"
+    }
+  ]
+}

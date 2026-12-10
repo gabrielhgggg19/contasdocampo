@@ -1,0 +1,40 @@
+{
+  "slug": "rendimento-de-carcaca",
+  "ordem": 9,
+  "secao": "pecuaria",
+  "calc": "rendimento",
+  "titulo": "Calculadora de rendimento de carcaça do boi",
+  "h1": "Rendimento de carcaça",
+  "descricao": "Calcule o rendimento de carcaça do boi a partir do peso vivo na fazenda e do peso da carcaça no romaneio do frigorífico.",
+  "resumoCurto": "Quanto do peso vivo virou carcaça.",
+  "campos": [
+    {
+      "id": "pesoVivo",
+      "rotulo": "Peso vivo",
+      "unidade": "kg",
+      "ajuda": "Peso do animal na fazenda, antes do embarque."
+    },
+    {
+      "id": "pesoCarcaca",
+      "rotulo": "Peso da carcaça",
+      "unidade": "kg",
+      "ajuda": "Peso da carcaça quente no romaneio do frigorífico."
+    }
+  ],
+  "exemplo": [
+    "O boi pesou 540 kg na fazenda e a carcaça deu 286,2 kg no frigorífico.",
+    "Rendimento = 286,2 ÷ 540 × 100 = 53%.",
+    "Arrobas = 286,2 ÷ 15 = 19,08 @."
+  ],
+  "explicacao": [
+    "Rendimento de carcaça é a parte do peso vivo que vira carcaça. O resto é couro, cabeça, vísceras e o que estava no estômago.",
+    "Ele muda com a raça, o acabamento de gordura e o tempo de jejum antes da pesagem.",
+    "Conhecer o rendimento dos seus lotes ajuda a negociar e a escolher a hora certa de vender."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}

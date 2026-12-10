@@ -1,0 +1,52 @@
+{
+  "slug": "calculadora-sal-mineral",
+  "ordem": 5,
+  "secao": "pecuaria",
+  "calc": "salmineral",
+  "titulo": "Calculadora de sal mineral: quantos sacos por mês",
+  "h1": "Calculadora de sal mineral",
+  "descricao": "Calcule quantos quilos e quantos sacos de sal mineral o rebanho vai comer no período, a partir do número de animais e do consumo diário.",
+  "resumoCurto": "Quilos e sacos de sal para o rebanho.",
+  "campos": [
+    {
+      "id": "cabecas",
+      "rotulo": "Número de animais",
+      "unidade": "cabeças"
+    },
+    {
+      "id": "consumoG",
+      "rotulo": "Consumo por animal",
+      "unidade": "g/dia",
+      "padrao": 80,
+      "ajuda": "Veja no saco do produto. Sal mineral comum fica perto de 60 a 100 g por dia."
+    },
+    {
+      "id": "dias",
+      "rotulo": "Período",
+      "unidade": "dias",
+      "padrao": 30
+    },
+    {
+      "id": "saco",
+      "rotulo": "Peso do saco",
+      "unidade": "kg",
+      "padrao": 25
+    }
+  ],
+  "exemplo": [
+    "100 animais comendo 80 g de sal mineral por dia, durante 30 dias, com sacos de 25 kg.",
+    "Total = 100 × 80 × 30 ÷ 1.000 = 240 kg.",
+    "Sacos = 240 ÷ 25 = 9,6. É preciso comprar 10 sacos."
+  ],
+  "explicacao": [
+    "O consumo indicado vem no rótulo de cada sal. Proteinado e sal com ureia têm consumo bem maior que o sal mineral comum.",
+    "Acompanhe o cocho: se sobra muito ou acaba rápido, ajuste o consumo na conta.",
+    "Deixe o cocho coberto. Sal molhado empedra e o gado come menos."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}

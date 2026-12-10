@@ -169,3 +169,10 @@ button.calcular:active{transform:scale(.97)}
 }
 /* quadrados todos do mesmo tamanho */
 @media(min-width:900px){.lista{grid-auto-rows:1fr}.lista li{display:flex}.lista .ferr{flex:1}}
+/* caixas de digitar alinhadas na mesma linha */
+@media(min-width:640px){
+  form.calc{row-gap:0;column-gap:20px}
+  form.calc .campo{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:14px}
+  form.calc .campo label{align-self:end}
+  form.calc .full:not(.campo){margin-top:4px}
+}

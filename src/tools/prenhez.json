@@ -1,0 +1,46 @@
+{
+  "slug": "taxa-de-prenhez",
+  "ordem": 8,
+  "secao": "pecuaria",
+  "calc": "prenhez",
+  "titulo": "Calculadora de taxa de prenhez e natalidade do rebanho",
+  "h1": "Taxa de prenhez e natalidade",
+  "descricao": "Calcule a taxa de prenhez da estação de monta e a natalidade do rebanho, a partir do número de vacas expostas, prenhes e bezerros nascidos.",
+  "resumoCurto": "Prenhez e natalidade da estação de monta.",
+  "campos": [
+    {
+      "id": "vacas",
+      "rotulo": "Vacas expostas ao touro ou à inseminação",
+      "unidade": "cabeças",
+      "largo": true
+    },
+    {
+      "id": "prenhes",
+      "rotulo": "Vacas prenhes no diagnóstico",
+      "unidade": "cabeças"
+    },
+    {
+      "id": "bezerros",
+      "rotulo": "Bezerros nascidos",
+      "unidade": "cabeças",
+      "padrao": 0,
+      "ajuda": "Opcional. Deixe 0 se ainda não houve parição."
+    }
+  ],
+  "exemplo": [
+    "200 vacas foram para a estação de monta. No diagnóstico, 160 estavam prenhes. Nasceram 150 bezerros.",
+    "Taxa de prenhez = 160 ÷ 200 = 80%.",
+    "Natalidade = 150 ÷ 200 = 75%."
+  ],
+  "explicacao": [
+    "A taxa de prenhez mostra quantas vacas emprenharam na estação. A natalidade mostra quantas realmente deram bezerro.",
+    "A diferença entre as duas são as perdas no meio do caminho, como aborto e morte de vaca prenhe.",
+    "Faça o diagnóstico de gestação uns 30 a 60 dias depois do fim da estação de monta, com o veterinário."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}

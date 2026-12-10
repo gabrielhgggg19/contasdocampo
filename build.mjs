@@ -88,7 +88,7 @@ function campoHtml(c) {
   const ctrl = c.opcoes
     ? `<select id="${id}" name="${c.id}"${desc}>${c.opcoes.map((o) => `<option value="${esc(o.valor)}"${o.valor === c.padrao ? ' selected' : ''}>${esc(o.rotulo)}</option>`).join('')}</select>`
     : `<input id="${id}" name="${c.id}" type="text" inputmode="decimal" autocomplete="off"${c.padrao !== undefined ? ` value="${esc(String(c.padrao).replace('.', ','))}"` : ''}${desc}>`;
-  return `<div class="campo${c.largo ? ' full' : ''}"><label for="${id}">${esc(c.rotulo)}${un}</label>${ctrl}${ajuda}<div class="msg" aria-live="polite"></div></div>`;
+  return `<div class="campo${c.largo ? ' full' : ''}"><label for="${id}">${esc(c.rotulo)}${un}</label>${ctrl}<div class="rodape">${ajuda}<div class="msg" aria-live="polite"></div></div></div>`;
 }
 
 function paginaFerramenta(t) {
@@ -147,6 +147,12 @@ const IC = {
   gessagem: '<path d="M4 20h16"/><path d="M4 16h16M4 12h16" stroke-dasharray="2 3"/>',
   nitrogenio: '<path d="M7 4h10l-1 16H8L7 4Z"/><path d="M10 9l4 6M14 9l-4 6"/>',
   bushel: '<path d="M4 7h16M4 17h16"/><path d="M8 4l-3 3 3 3M16 14l3 3-3 3"/>',
+  salmineral: '<path d="M6 10h12l-1.5 10h-9Z"/><path d="M9 10V6h6v4"/><path d="M10 14h4"/>',
+  confinamento: '<path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/>',
+  leite: '<path d="M9 3h6v3l2 3v12H7V9l2-3Z"/><path d="M7 13h10"/>',
+  prenhez: '<circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/>',
+  rendimento: '<path d="M4 20h16"/><path d="M6 20V10M12 20V4M18 20v-7"/>',
+  silagem: '<path d="M5 20V8a7 4 0 0 1 14 0v12"/><path d="M3 20h18M5 12h14"/>',
   arroba: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M15 12v1.5a2 2 0 0 0 4 0V12"/>',
   lotacao: '<path d="M3 19h18"/><path d="M5 19v-6l4-3 4 3v6M15 19v-4l3-2 3 2"/>',
   ganhopeso: '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',

@@ -1,0 +1,65 @@
+{
+  "slug": "custo-diaria-confinamento",
+  "ordem": 6,
+  "secao": "pecuaria",
+  "calc": "confinamento",
+  "titulo": "Custo da diária no confinamento: calculadora por animal",
+  "h1": "Custo da diária no confinamento",
+  "descricao": "Calcule quanto cada animal come por dia no confinamento e quanto custa a diária da dieta, pelo peso vivo, consumo e preço da ração.",
+  "resumoCurto": "Quanto o boi come e quanto custa por dia.",
+  "campos": [
+    {
+      "id": "pesoVivo",
+      "rotulo": "Peso vivo médio",
+      "unidade": "kg"
+    },
+    {
+      "id": "consumoPv",
+      "rotulo": "Consumo de matéria seca",
+      "unidade": "% do peso vivo",
+      "padrao": 2.4,
+      "ajuda": "Boi em confinamento costuma comer de 2% a 2,6% do peso em matéria seca."
+    },
+    {
+      "id": "materiaSeca",
+      "rotulo": "Matéria seca da dieta",
+      "unidade": "%",
+      "padrao": 50,
+      "ajuda": "Parte da dieta que não é água. Com muita silagem fica perto de 40% a 55%."
+    },
+    {
+      "id": "precoKg",
+      "rotulo": "Preço do kg da dieta",
+      "unidade": "R$",
+      "ajuda": "Preço da dieta pronta, como vai ao cocho."
+    },
+    {
+      "id": "dias",
+      "rotulo": "Dias de confinamento",
+      "unidade": "dias",
+      "padrao": 100
+    },
+    {
+      "id": "cabecas",
+      "rotulo": "Número de animais",
+      "unidade": "cabeças",
+      "padrao": 1
+    }
+  ],
+  "exemplo": [
+    "Boi de 400 kg comendo 2,4% do peso em matéria seca. A dieta tem 50% de matéria seca e custa R$ 0,80 o kg.",
+    "Matéria seca = 400 × 2,4% = 9,6 kg por dia. Dieta no cocho = 9,6 ÷ 0,50 = 19,2 kg.",
+    "Diária = 19,2 × 0,80 = R$ 15,36. Para 10 bois em 100 dias: R$ 15.360."
+  ],
+  "explicacao": [
+    "O consumo do boi é medido em matéria seca, ou seja, sem a água da comida. Por isso a conta passa a matéria seca para o peso que vai ao cocho.",
+    "O peso do animal sobe durante o confinamento, e o consumo sobe junto. Use o peso médio do período para uma conta mais justa.",
+    "Esta conta mostra só a comida. Vacina, mão de obra e frete entram à parte."
+  ],
+  "fontes": [
+    {
+      "nome": "Embrapa Gado de Corte",
+      "url": "https://www.embrapa.br/gado-de-corte"
+    }
+  ]
+}
