@@ -80,7 +80,7 @@ ${corpo}
 <p>${esc(site.nome)} — ${esc(site.slogan)}. Resultados são estimativas; confirme com um agrônomo.</p>
 <p><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></p>
 <p>© ${site.ano} ${esc(site.nome)}</p></div>
-<div class="rodape-redes"><p class="redes-tit">Siga a gente</p>
+<div class="rodape-redes">
 ${redesHtml('redes-rodape')}</div>
 </div></footer>
 <script type="module" src="/assets/app.js"></script>
