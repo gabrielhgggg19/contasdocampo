@@ -162,3 +162,8 @@ button.calcular:active{transform:scale(.97)}
   .lado-outra{display:block;margin:10px 10px 2px;padding-top:10px;border-top:1px solid #E3ECE2;font-weight:700;font-size:.95rem}
 }
 @media(min-width:1100px) and (prefers-reduced-motion:reduce){.lado li a{transition:none}}
+@media(min-width:1600px){
+  .wrap{max-width:1520px}
+  .lista{grid-template-columns:repeat(4,1fr)}
+  .pagina{grid-template-columns:minmax(0,1fr) 360px}
+}
