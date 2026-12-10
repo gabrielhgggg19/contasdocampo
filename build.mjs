@@ -40,6 +40,8 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-8267080959261927">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8267080959261927" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
