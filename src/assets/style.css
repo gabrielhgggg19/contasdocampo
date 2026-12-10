@@ -204,3 +204,15 @@ footer .rede-instagram:hover{background:linear-gradient(45deg,#F58529,#DD2A7B 50
 @media(min-width:900px){.redes-rodape{align-items:stretch;margin:0}.redes-rodape .rede{justify-content:flex-start}}
 /* celular: logo com respiro em cima */
 @media(max-width:1099px){header.topo .wrap{padding-top:14px;padding-bottom:6px;row-gap:6px}}
+/* celular: Facebook e Instagram no canto de cima, à direita */
+@media(max-width:1099px){
+  header.topo .marca{order:0}
+  .redes-topo{display:flex;order:1;margin-left:auto;gap:4px}
+  header.topo nav{order:2;width:100%}
+  .redes-topo .rede{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;color:#DCFCE7;transition:background-color .25s,color .25s}
+  .redes-topo .rede svg{width:24px;height:24px}
+  .redes-topo .rede span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .redes-topo .rede-facebook:active{background:#1877F2;color:#fff}
+  .redes-topo .rede-instagram:active{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff}
+}
+@media(max-width:360px){header.topo .marca{font-size:1.05rem}.redes-topo .rede{width:40px;height:40px}}
