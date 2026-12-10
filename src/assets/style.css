@@ -15,7 +15,21 @@ header.topo .wrap{display:flex;align-items:center;justify-content:space-between;
 .marca{color:#fff;text-decoration:none;font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:8px}
 .marca svg{flex:none}
 .marca:hover{color:#fff}
-header.topo nav a{color:#DCFCE7;text-decoration:none;font-size:.95rem;padding:10px 4px;display:inline-block}
+header.topo nav{display:flex;gap:6px}
+header.topo nav a{position:relative;color:#DCFCE7;text-decoration:none;font-size:1rem;font-weight:700;padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;transition:background-color .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+header.topo nav a::after{content:"";position:absolute;left:18px;right:18px;bottom:3px;height:3px;border-radius:3px;background:#F2C94C;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+header.topo nav .nav-ic{display:inline-flex;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+header.topo nav a:hover,header.topo nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-2px)}
+header.topo nav a:hover::after,header.topo nav a:focus-visible::after,header.topo nav a[aria-current]::after{transform:scaleX(1)}
+header.topo nav a:hover .nav-ic{transform:rotate(-14deg) scale(1.2)}
+header.topo nav a.nav-pecuaria:hover .nav-ic{transform:rotate(10deg) scale(1.2)}
+header.topo nav a.nav-sobre:hover .nav-ic{transform:scale(1.2)}
+header.topo nav a[aria-current]{color:#fff;background:rgba(255,255,255,.08)}
+.marca svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.marca:hover svg{transform:rotate(-8deg) scale(1.08)}
+@media(hover:none){header.topo nav a:active{background:rgba(255,255,255,.18);transform:scale(.96)}header.topo nav a:active::after{transform:scaleX(1)}}
+@media(max-width:520px){header.topo nav a{padding:8px 10px;font-size:.95rem}header.topo nav .nav-ic svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){header.topo nav a,header.topo nav a::after,header.topo nav .nav-ic,.marca svg{transition:none}}
 main{padding:20px 0 40px}
 .migalha{font-size:1rem;color:var(--suave);margin:0 0 8px}
 .migalha a{color:var(--suave)}

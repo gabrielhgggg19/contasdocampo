@@ -19,6 +19,21 @@ const url = (slug) => `${site.url}/${slug ? slug + '/' : ''}`;
 
 const LOGO = `<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F5F8F2"/><circle cx="17" cy="18" r="6.5" fill="#1F6B35" opacity=".5"/><rect x="12" y="38" width="10" height="10" rx="3" fill="#1F6B35" opacity=".6"/><rect x="27" y="32" width="10" height="16" rx="3" fill="#1F6B35" opacity=".85"/><rect x="42" y="27" width="10" height="21" rx="3" fill="#1F6B35"/><path d="M47 28V12" stroke="#1F6B35" stroke-width="2.4" stroke-linecap="round"/><path d="M47 21C43 21 37.5 18 36.5 11.5C42.5 11.5 46.5 15 47 21Z" fill="#1F6B35"/><path d="M47 16C47.5 10 51.5 5.5 58.5 5.5C58 12 53 16 47 16Z" fill="#1F6B35"/><path d="M6 51Q32 43 58 51" stroke="#1F6B35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 57.5Q32 51 55 57.5" stroke="#1F6B35" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`;
 
+
+const MENU_IC = {
+  lavoura: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7Z"/><path d="M12 11c0-4 2-7 6-7 0 4-2 7-6 7Z"/></svg>',
+  pecuaria: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c1 2 3 3 5 3h6c2 0 4-1 5-3"/><path d="M8 9v6a4 4 0 0 0 8 0V9"/><circle cx="10.5" cy="13" r=".6" fill="currentColor"/><circle cx="13.5" cy="13" r=".6" fill="currentColor"/><path d="M11 17h2"/></svg>',
+  sobre: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/></svg>',
+};
+function menu(slug, secao) {
+  const itens = [['lavoura', '/lavoura/', 'Lavoura'], ['pecuaria', '/pecuaria/', 'Pecuária'], ['sobre', '/sobre/', 'Sobre']];
+  const s = String(slug || '');
+  return itens.map(([k, href, txt]) => {
+    const ativo = s === k || ferramentas.some((t) => t.slug === s && t.secao === k);
+    return `<a href="${href}" class="nav-${k}"${ativo ? ' aria-current="page"' : ''}><span class="nav-ic">${MENU_IC[k]}</span><span class="nav-tx">${txt}</span></a>`;
+  }).join('');
+}
+
 function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao = 'lavoura' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
@@ -44,7 +59,7 @@ ${ld}
 <body class="sec-${secao}">
 <header class="topo"><div class="wrap">
 <a class="marca" href="/">${LOGO}${esc(site.nome)}</a>
-<nav aria-label="Principal"><a href="/lavoura/">Lavoura</a> <a href="/pecuaria/">Pecuária</a> <a href="/sobre/">Sobre</a></nav>
+<nav aria-label="Principal">${menu(slug, secao)}</nav>
 </div></header>
 ${hero}
 <main class="wrap">
