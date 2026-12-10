@@ -37,7 +37,7 @@ function menu(slug, secao) {
 }
 
 const REDES = [
-  ['Facebook', 'https://www.facebook.com/contasdocampo', '<path fill="currentColor" stroke="none" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21Z"/>'],
+  ['Facebook', 'https://www.facebook.com/contasdocampo', '<path fill="currentColor" stroke="none" d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.8-6 5.9-6 .8 0 2.1.2 2.6.3V8c-.3 0-.8-.1-1.4-.1-2 0-2.7.7-2.7 2.7V12h3.9l-.7 3.7h-3.2V24C19.4 23.2 24 18.2 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.4 9.1 11.7Z"/>'],
   ['Instagram', 'https://www.instagram.com/contasdocampo.com.br/', '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r="1" fill="currentColor" stroke="none"/>'],
 ];
 const redesHtml = (cls) => `<div class="${cls}">${REDES.map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} do Contas do Campo" class="rede rede-${n.toLowerCase()}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg><span>${n === 'Instagram' ? '@contasdocampo.com.br' : 'Contas do Campo'}</span></a>`).join('')}</div>`;
@@ -76,12 +76,12 @@ ${hero}
 <main class="wrap">
 ${corpo}
 </main>
-<footer><div class="wrap">
+<footer><div class="wrap rodape-grid"><div class="rodape-txt">
 <p>${esc(site.nome)} — ${esc(site.slogan)}. Resultados são estimativas; confirme com um agrônomo.</p>
 <p><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></p>
-<p class="redes-tit">Siga a gente</p>
-${redesHtml('redes-rodape')}
-<p>© ${site.ano} ${esc(site.nome)}</p>
+<p>© ${site.ano} ${esc(site.nome)}</p></div>
+<div class="rodape-redes"><p class="redes-tit">Siga a gente</p>
+${redesHtml('redes-rodape')}</div>
 </div></footer>
 <script type="module" src="/assets/app.js"></script>
 </body>
