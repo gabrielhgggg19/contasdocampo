@@ -1,6 +1,8 @@
 // Gera o site estático em dist/ a partir de src/.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+const CSS_V = createHash('md5').update(readFileSync(new URL('./src/assets/style.css', import.meta.url))).digest('hex').slice(0, 8);
 
 const SRC = 'src', DIST = 'dist';
 const site = JSON.parse(readFileSync(join(SRC, 'site.json'), 'utf8'));
@@ -55,7 +57,7 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
 ${ld}
 </head>
 <body class="sec-${secao}">
