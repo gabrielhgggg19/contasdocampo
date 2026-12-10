@@ -167,3 +167,5 @@ button.calcular:active{transform:scale(.97)}
   .lista{grid-template-columns:repeat(4,1fr)}
   .pagina{grid-template-columns:minmax(0,1fr) 360px}
 }
+/* quadrados todos do mesmo tamanho */
+@media(min-width:900px){.lista{grid-auto-rows:1fr}.lista li{display:flex}.lista .ferr{flex:1}}
