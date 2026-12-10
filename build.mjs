@@ -24,7 +24,7 @@ const LOGO = `<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"
 
 const MENU_IC = {
   lavoura: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7Z"/><path d="M12 11c0-4 2-7 6-7 0 4-2 7-6 7Z"/></svg>',
-  pecuaria: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c1 2 3 3 5 3h6c2 0 4-1 5-3"/><path d="M8 9v6a4 4 0 0 0 8 0V9"/><circle cx="10.5" cy="13" r=".6" fill="currentColor"/><circle cx="13.5" cy="13" r=".6" fill="currentColor"/><path d="M11 17h2"/></svg>',
+  pecuaria: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5c.5 3 2.5 4.5 5 4.5h8c2.5 0 4.5-1.5 5-4.5"/><path d="M8 9v7.5a4 4 0 0 0 8 0V9"/><circle cx="10.3" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="13.7" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M11 17.5h2"/></svg>',
   sobre: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/></svg>',
 };
 function menu(slug, secao) {
