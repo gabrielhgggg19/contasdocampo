@@ -47,6 +47,12 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FLSJGXN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-8267080959261927">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8267080959261927" crossorigin="anonymous"></script>
