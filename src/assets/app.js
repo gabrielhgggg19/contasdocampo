@@ -79,7 +79,12 @@ if (busca) {
     const termos = norm(busca.value).split(/\s+/).filter(Boolean);
     let achou = 0;
     for (const [li, txt] of itens) { const ok = termos.every((t) => txt.includes(t)); li.hidden = !ok; if (ok) achou++; }
-    for (const b of blocos) b.hidden = ![...b.querySelectorAll('.lista li')].some((li) => !li.hidden);
+    for (const b of blocos) {
+      const vis = [...b.querySelectorAll('.lista li')].filter((li) => !li.hidden).length;
+      b.hidden = vis === 0;
+      const em = b.querySelector('.porta em');
+      if (em) em.innerHTML = `Ver ${vis === 1 ? '<span class="n">1</span> calculadora' : `as <span class="n">${vis}</span> calculadoras`}`;
+    }
     destaque.hidden = termos.length > 0;
     vazia.hidden = achou > 0;
   });
