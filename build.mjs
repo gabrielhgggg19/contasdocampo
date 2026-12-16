@@ -42,7 +42,7 @@ const REDES = [
 ];
 const redesHtml = (cls) => `<div class="${cls}">${REDES.map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} do Contas do Campo" class="rede rede-${n.toLowerCase()}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg><span>${n === 'Instagram' ? '@contasdocampo.com.br' : 'Contas do Campo'}</span></a>`).join('')}</div>`;
 
-function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao = 'lavoura' }) {
+function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao = 'lavoura', head = '' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -69,8 +69,9 @@ function layout({ titulo, descricao, slug, corpo, jsonld = [], hero = '', secao 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&text=0123456789&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
-${ld}
+${head}${ld}
 </head>
 <body class="sec-${secao}">
 <header class="topo"><div class="wrap">
@@ -106,6 +107,17 @@ function campoHtml(c) {
   return `<div class="campo${c.largo ? ' full' : ''}"><label for="${id}">${esc(c.rotulo)}${un}</label>${ctrl}<div class="rodape">${ajuda}<div class="msg" aria-live="polite"></div></div></div>`;
 }
 
+const CANAL_YT = 'https://www.youtube.com/@contasdocampo/shorts';
+// Short do canal sobre o mesmo assunto (só vídeos já publicados) ou um link discreto para o canal.
+function videoHtml(t) {
+  if (!t.video) return `<p class="yt-link"><a href="${CANAL_YT}" target="_blank" rel="noopener">Veja os vídeos no YouTube</a></p>`;
+  return `<section class="video" aria-label="Vídeo">
+<h2>Veja em vídeo</h2>
+<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.video.id)}" title="${esc(t.video.titulo)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="yt-link"><a href="${CANAL_YT}" target="_blank" rel="noopener">Mais vídeos no YouTube</a></p>
+</section>`;
+}
+
 function paginaFerramenta(t) {
   const relacionadas = ferramentas.filter((x) => x.slug !== t.slug && x.secao === t.secao).slice(0, 4);
   const sec = SECOES[t.secao];
@@ -122,13 +134,14 @@ ${outra ? `<a class="lado-outra" href="/${outra[0]}/">Ver calculadoras da ${outr
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.descricao)}</p>
 <section class="card" aria-label="Calculadora">
-<form class="calc" data-calc="${esc(t.calc)}" data-saida="res" novalidate>
+<form class="calc" data-calc="${esc(t.calc)}" data-saida="res" data-titulo="${esc(t.h1)}"${t.faixa ? ` data-faixa="${esc(JSON.stringify(t.faixa))}"` : ''} novalidate>
 ${t.campos.map(campoHtml).join('\n')}
 <div class="full"><button class="calcular" type="submit">Calcular</button></div>
 </form>
 <div id="res" class="resultado" tabindex="-1" aria-live="polite"></div>
 ${t.alerta ? `<p class="aviso">${esc(t.alerta)}</p>` : ''}
 </section>
+${videoHtml(t)}
 <h2>Exemplo resolvido</h2>
 ${t.exemplo.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 <h2>Como o cálculo funciona</h2>
@@ -176,20 +189,29 @@ const IC = {
   adubacao: '<path d="M6 8h12l-1.5 12h-9L6 8Z"/><path d="M8 8V5h8v3M9.5 13h5"/>',
 };
 const icone = (calc) => `<svg class="ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[calc] || ''}</svg>`;
-const cartao = (t) => `<li><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<span class="txt"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></span><svg class="seta" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`;
+const cartao = (t) => `<li data-busca="${esc(t.descricao)}"><a class="ferr" href="/${t.slug}/">${icone(t.calc)}<span class="txt"><strong>${esc(t.h1)}</strong><span>${esc(t.resumoCurto)}</span></span><svg class="seta" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`;
 
+const DESTAQUE = ['arroba-do-boi', 'lotacao-de-pasto', 'produtividade-sacas-por-hectare', 'conversor-alqueire-hectare'];
 function paginaInicial() {
+  const destaque = DESTAQUE.map((s) => ferramentas.find((t) => t.slug === s)).filter(Boolean);
   const corpo = `
+<section class="destaque" id="destaque" aria-labelledby="destaque-tit">
+<h2 id="destaque-tit">Mais procuradas</h2>
+<ul class="lista">${destaque.map(cartao).join('')}</ul>
+</section>
+<p class="busca-vazia" id="busca-vazia" hidden>Nenhuma calculadora com esse nome. Tente outra palavra, como “boi”, “soja” ou “adubo”.</p>
 ${Object.entries(SECOES).map(([k, v]) => `<section class="sec-${k} bloco">
 <a class="porta porta-${k}" href="/${k}/" id="${k}"><strong>${v.nome}</strong><span>${v.texto}</span><em>Ver as ${ferramentas.filter((t) => t.secao === k).length} calculadoras</em></a>
 <ul class="lista">${ferramentas.filter((t) => t.secao === k).map(cartao).join('')}</ul></section>`).join('\n')}`;
-  const hero = `<section class="hero"><div class="wrap">
+  const hero = `<section class="hero hero-foto"><div class="wrap">
 <h1>As contas do campo, feitas na hora</h1>
 <p>Para a lavoura e para o gado. Digite os números da sua propriedade e veja o resultado, com a fórmula e a fonte explicadas.</p>
+<form class="busca" role="search" onsubmit="return false"><label for="busca">Qual conta você quer fazer?</label>
+<input id="busca" type="search" placeholder="Ex.: arroba, calcário, alqueire" autocomplete="off" enterkeyhint="search"></form>
 <ul class="selos"><li>Grátis e sem cadastro</li><li>Fórmulas da Embrapa e de órgãos oficiais</li><li>Feito para usar no celular</li></ul>
 </div></section>`;
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.nome, url: url(''), inLanguage: 'pt-BR' }];
-  return layout({ hero, titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras grátis para lavoura e pecuária: calagem, adubação, sacas por hectare, umidade, arroba do boi, lotação de pasto e mais.', slug: '', corpo, jsonld });
+  return layout({ hero, titulo: `${site.nome} — ${site.slogan}`, descricao: 'Calculadoras grátis para lavoura e pecuária: calagem, adubação, sacas por hectare, umidade, arroba do boi, lotação de pasto e mais.', slug: '', corpo, jsonld, head: '<link rel="preload" as="image" href="/inicio.webp" type="image/webp">\n' });
 }
 
 function paginaSecao(k) {

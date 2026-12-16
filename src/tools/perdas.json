@@ -48,5 +48,27 @@
       "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1148199/1/CBSoja-2022-45.pdf"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "video": {
+    "id": "0nNCHE-H1d4",
+    "titulo": "Quanta soja sua colhedora deixa no chão?"
+  },
+  "faixa": {
+    "chave": "scHa",
+    "max": 2,
+    "unidade": "sc/ha",
+    "zonas": [
+      {
+        "ate": 1,
+        "rotulo": "Tolerável",
+        "tipo": "bom"
+      },
+      {
+        "ate": 2,
+        "rotulo": "Alto",
+        "tipo": "alto"
+      }
+    ],
+    "nota": "Embrapa Soja: perda tolerável até 1 saca por hectare."
+  }
 }

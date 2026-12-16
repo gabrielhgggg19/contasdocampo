@@ -41,5 +41,9 @@
       "url": "https://www.conab.gov.br/info-agro/custos-de-producao"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "video": {
+    "id": "0PHMGU8qLUY",
+    "titulo": "Quanto custa cada saca que você colhe?"
+  }
 }

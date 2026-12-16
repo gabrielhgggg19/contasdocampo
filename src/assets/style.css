@@ -2,9 +2,10 @@
   --verde:#1F6B35; --verde-esc:#173F24; --verde-claro:#F5F8F2; --borda:#CFE8D6;
   --terra:#A16207; --texto:#1F2A24; --suave:#3F4D46; --card:#FFFFFF; --erro:#B91C1C;
   --raio:12px; --sombra:0 1px 2px rgba(20,83,45,.06),0 4px 16px rgba(20,83,45,.06);
-  --fonte:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fonte:"Inter","Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--fonte);font-size:19px;line-height:1.6;color:var(--texto);background:var(--verde-claro)}
 a{color:var(--verde)} a:hover{color:var(--verde-esc)}
@@ -216,3 +217,31 @@ footer .rede-instagram:hover{background:linear-gradient(45deg,#F58529,#DD2A7B 50
   .redes-topo .rede-instagram:active{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff}
 }
 @media(max-width:360px){header.topo .marca{font-size:1.05rem}.redes-topo .rede{width:40px;height:40px}}
+
+/* topo da página inicial com foto (Wikimedia Commons, domínio público; ver CREDITOS.md) */
+.hero-foto{background-color:#173F24;background-image:linear-gradient(90deg,rgba(15,52,28,.93) 0%,rgba(15,52,28,.82) 50%,rgba(15,52,28,.55) 100%),url(/inicio.webp);background-size:cover;background-position:center 75%}
+@media(max-width:640px){.hero-foto{background-image:linear-gradient(0deg,rgba(15,52,28,.82) 0%,rgba(15,52,28,.5) 45%,rgba(15,52,28,.78) 100%),url(/inicio.webp);background-position:62% 100%}}
+/* busca */
+.busca{margin:4px 0 18px;max-width:620px}
+.busca label{display:block;font-weight:800;font-size:1.15rem;color:#fff;margin-bottom:8px}
+.busca input{width:100%;font:inherit;font-size:1.1rem;min-height:56px;padding:12px 16px 12px 48px;border:0;border-radius:12px;color:var(--texto);box-shadow:0 6px 20px rgba(0,0,0,.25);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B35' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 16px center/22px no-repeat}
+.busca input:focus{outline:3px solid #F2C94C;outline-offset:2px}
+.destaque{margin:28px 0 8px}
+.destaque h2{margin:0 0 10px}
+.busca-vazia{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:16px 18px;margin:24px 0}
+/* resultado: botão do WhatsApp e barra de referência */
+a.zap{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;min-height:48px;border-radius:999px;background:#1EA952;color:#fff;font-weight:700;text-decoration:none}
+a.zap:hover{background:#178A43;color:#fff}
+.faixa{margin:12px 0 4px}
+.faixa-trilho{position:relative;display:flex;height:16px;border-radius:8px;overflow:visible}
+.faixa-leg{display:flex;margin-top:6px;font-size:.88rem;font-weight:700;color:var(--texto)}
+.faixa-leg span{text-align:center}
+.faixa .z:first-child{border-radius:8px 0 0 8px}.faixa .z:last-child{border-radius:0 8px 8px 0}
+.z-baixo{background:#6B8FB8}.z-bom{background:#2E8B4E}.z-alto{background:#C2410C}
+.faixa-marca{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:#111;border-radius:2px;box-shadow:0 0 0 2px #fff}
+.faixa-nota{font-size:.9rem;color:var(--suave)}
+/* vídeo do canal */
+.video-box{max-width:320px;aspect-ratio:9/16;border-radius:var(--raio);overflow:hidden;background:#000;box-shadow:var(--sombra)}
+.video-box iframe{width:100%;height:100%;border:0;display:block}
+.yt-link{font-size:1rem;margin:12px 0 0}
+.yt-link a{color:var(--suave)}
