@@ -1,12 +1,28 @@
-{ "slug": "frete-por-saca", "ordem": 14, "secao": "lavoura", "calc": "frete",
+{
+  "slug": "frete-por-saca",
+  "ordem": 14,
+  "secao": "lavoura",
+  "calc": "frete",
   "titulo": "Frete por saca: passe de R$ por tonelada para R$ por saca",
   "metaDescricao": "Frete de R$ 150 por tonelada dá R$ 9 por saca de 60 kg. Digite o seu frete e o preço do grão e veja quanto sobra por saca.",
   "h1": "Frete por saca",
   "descricao": "Converta o frete de grãos cobrado em reais por tonelada para reais por saca de 60 kg e veja quanto sobra do preço depois de pagar o transporte.",
   "resumoCurto": "Frete por tonelada convertido em R$ por saca.",
   "campos": [
-    { "id": "freteTon", "rotulo": "Frete cobrado", "unidade": "R$ por tonelada", "ajuda": "Valor que a transportadora ou o comprador cobra por tonelada transportada." },
-    { "id": "precoSaca", "rotulo": "Preço da saca", "unidade": "R$", "ajuda": "Preço oferecido pela saca de 60 kg." }
+    {
+      "id": "freteTon",
+      "rotulo": "Frete cobrado",
+      "unidade": "R$ por tonelada",
+      "ajuda": "Valor que a transportadora ou o comprador cobra por tonelada transportada.",
+      "exemplo": 150
+    },
+    {
+      "id": "precoSaca",
+      "rotulo": "Preço da saca",
+      "unidade": "R$",
+      "ajuda": "Preço oferecido pela saca de 60 kg.",
+      "exemplo": 120
+    }
   ],
   "exemplo": [
     "O frete até o armazém custa R$ 150 por tonelada e a soja está a R$ 120 a saca.",
@@ -19,5 +35,11 @@
     "Compare propostas de compradores em lugares diferentes pelo preço que sobra depois do frete, não só pelo preço da saca."
   ],
   "fontes": [
-    { "nome": "ESALQ-LOG — Sistema de Informações de Fretes (SIFRECA)", "url": "https://esalqlog.esalq.usp.br/sifreca" }
-  ] }
+    {
+      "nome": "ESALQ-LOG — Sistema de Informações de Fretes (SIFRECA)",
+      "url": "https://esalqlog.esalq.usp.br/sifreca"
+    }
+  ],
+  "grupo": "Colheita e venda",
+  "palavras": "caminhao caminhoneiro transporte carreta soja milho tonelada viagem"
+}

@@ -12,12 +12,14 @@
       "id": "precoBushel",
       "rotulo": "Preço na bolsa",
       "unidade": "US$ por bushel",
-      "ajuda": "Ex.: soja a 10,50 dólares por bushel."
+      "ajuda": "Ex.: soja a 10,50 dólares por bushel.",
+      "exemplo": 10
     },
     {
       "id": "cambio",
       "rotulo": "Dólar",
-      "unidade": "R$"
+      "unidade": "R$",
+      "exemplo": 5.5
     },
     {
       "id": "grao",
@@ -54,5 +56,7 @@
       "nome": "USDA — Weights, measures and conversion factors for agricultural commodities",
       "url": "https://www.ers.usda.gov/publications/pub-details/?pubid=41881"
     }
-  ]
+  ],
+  "grupo": "Colheita e venda",
+  "palavras": "dolar chicago soja milho trigo bolsa preco cotacao cbot"
 }

@@ -12,19 +12,22 @@
       "id": "vacas",
       "rotulo": "Vacas expostas ao touro ou à inseminação",
       "unidade": "cabeças",
-      "largo": true
+      "largo": true,
+      "exemplo": 200
     },
     {
       "id": "prenhes",
       "rotulo": "Vacas prenhes no diagnóstico",
-      "unidade": "cabeças"
+      "unidade": "cabeças",
+      "exemplo": 160
     },
     {
       "id": "bezerros",
       "rotulo": "Bezerros nascidos",
       "unidade": "cabeças",
       "padrao": 0,
-      "ajuda": "Opcional. Deixe 0 se ainda não houve parição."
+      "ajuda": "Opcional. Deixe 0 se ainda não houve parição.",
+      "opcional": true
     }
   ],
   "exemplo": [
@@ -42,5 +45,7 @@
       "nome": "Embrapa Gado de Corte",
       "url": "https://www.embrapa.br/gado-de-corte"
     }
-  ]
+  ],
+  "grupo": "Leite e cria",
+  "palavras": "vaca bezerro touro cria inseminacao iatf prenha prenhe vazia parir nascimento estacao monta toque"
 }

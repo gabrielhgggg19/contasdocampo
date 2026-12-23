@@ -11,7 +11,8 @@
       "id": "graos",
       "rotulo": "Grãos contados",
       "unidade": "unidades",
-      "ajuda": "Junte todos os grãos e vagens debulhadas dentro da armação."
+      "ajuda": "Junte todos os grãos e vagens debulhadas dentro da armação.",
+      "exemplo": 80
     },
     {
       "id": "areaM2",
@@ -70,5 +71,7 @@
       }
     ],
     "nota": "Embrapa Soja: perda tolerável até 1 saca por hectare."
-  }
+  },
+  "grupo": "Colheita e venda",
+  "palavras": "colheitadeira maquina soja grao chao regulagem desperdicio perda"
 }

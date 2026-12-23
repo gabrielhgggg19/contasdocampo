@@ -17,36 +17,42 @@
     {
       "id": "necP",
       "rotulo": "Necessidade de P₂O₅",
-      "unidade": "kg/ha"
+      "unidade": "kg/ha",
+      "exemplo": 80
     },
     {
       "id": "necK",
       "rotulo": "Necessidade de K₂O",
-      "unidade": "kg/ha"
+      "unidade": "kg/ha",
+      "exemplo": 60
     },
     {
       "id": "teorN",
       "rotulo": "N no adubo",
       "unidade": "%",
-      "ajuda": "Primeiro número da fórmula. Em 04-20-20, é 4."
+      "ajuda": "Primeiro número da fórmula. Em 04-20-20, é 4.",
+      "exemplo": 4
     },
     {
       "id": "teorP",
       "rotulo": "P₂O₅ no adubo",
       "unidade": "%",
-      "ajuda": "Segundo número da fórmula."
+      "ajuda": "Segundo número da fórmula.",
+      "exemplo": 20
     },
     {
       "id": "teorK",
       "rotulo": "K₂O no adubo",
       "unidade": "%",
-      "ajuda": "Terceiro número da fórmula."
+      "ajuda": "Terceiro número da fórmula.",
+      "exemplo": 20
     },
     {
       "id": "areaHa",
       "rotulo": "Área",
       "unidade": "hectares",
-      "padrao": 1
+      "padrao": 1,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -65,5 +71,7 @@
       "url": "https://www.embrapa.br/cerrados"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Solo e adubo",
+  "palavras": "adubo fertilizante formulado fosforo potassio nitrogenio formula 04-20-20 cloreto map plantio esterco estrume cama frango organico"
 }

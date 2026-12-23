@@ -11,18 +11,21 @@
       "id": "dose",
       "rotulo": "Dose do produto",
       "unidade": "L ou kg por hectare",
-      "ajuda": "A dose indicada na bula ou no receituário."
+      "ajuda": "A dose indicada na bula ou no receituário.",
+      "exemplo": 0.5
     },
     {
       "id": "capacidade",
       "rotulo": "Capacidade do tanque",
-      "unidade": "litros"
+      "unidade": "litros",
+      "exemplo": 2000
     },
     {
       "id": "volumeCalda",
       "rotulo": "Volume de calda",
       "unidade": "litros por hectare",
-      "ajuda": "Quanto de calda o pulverizador aplica por hectare, conforme a calibração."
+      "ajuda": "Quanto de calda o pulverizador aplica por hectare, conforme a calibração.",
+      "exemplo": 100
     }
   ],
   "alerta": "Siga sempre a bula e o receituário agronômico, use os equipamentos de proteção e calibre o pulverizador antes de aplicar.",
@@ -42,5 +45,7 @@
       "url": "https://agrofit.agricultura.gov.br/agrofit_cons/principal_agrofit_cons"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Terra, plantio e pulverização",
+  "palavras": "veneno agrotoxico defensivo herbicida fungicida inseticida glifosato mata mato bomba calda dose remedio passar"
 }

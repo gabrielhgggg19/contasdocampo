@@ -53,5 +53,7 @@
       "url": "https://www.embrapa.br/soja"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Terra, plantio e pulverização",
+  "palavras": "plantio plantar plantadeira semeadora semente populacao soja milho feijao algodao estande germinacao pms"
 }

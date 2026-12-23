@@ -11,7 +11,8 @@
     {
       "id": "cabecas",
       "rotulo": "Número de animais",
-      "unidade": "cabeças"
+      "unidade": "cabeças",
+      "exemplo": 50
     },
     {
       "id": "consumoKg",
@@ -60,5 +61,7 @@
       "nome": "Embrapa Gado de Leite",
       "url": "https://www.embrapa.br/gado-de-leite"
     }
-  ]
+  ],
+  "grupo": "Pasto e cocho",
+  "palavras": "milho sorgo capim silo volumoso trato vaca boi gado seca ensilar racao"
 }

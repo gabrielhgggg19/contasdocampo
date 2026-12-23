@@ -11,18 +11,21 @@
     {
       "id": "litrosDia",
       "rotulo": "Produção por dia",
-      "unidade": "litros"
+      "unidade": "litros",
+      "exemplo": 500
     },
     {
       "id": "custoMes",
       "rotulo": "Custo total do mês",
       "unidade": "R$",
-      "ajuda": "Ração, sal, remédios, energia, mão de obra e demais despesas do mês."
+      "ajuda": "Ração, sal, remédios, energia, mão de obra e demais despesas do mês.",
+      "exemplo": 30000
     },
     {
       "id": "precoLitro",
       "rotulo": "Preço pago por litro",
-      "unidade": "R$"
+      "unidade": "R$",
+      "exemplo": 2.5
     }
   ],
   "exemplo": [
@@ -40,5 +43,7 @@
       "nome": "Embrapa Gado de Leite",
       "url": "https://www.embrapa.br/gado-de-leite"
     }
-  ]
+  ],
+  "grupo": "Leite e cria",
+  "palavras": "vaca leiteira ordenha lucro laticinio tirar litro queijo racao"
 }

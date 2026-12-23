@@ -11,7 +11,8 @@
     {
       "id": "pesoVivo",
       "rotulo": "Peso vivo",
-      "unidade": "kg"
+      "unidade": "kg",
+      "exemplo": 550
     },
     {
       "id": "rendimento",
@@ -25,7 +26,8 @@
       "rotulo": "Preço da arroba",
       "unidade": "R$",
       "padrao": 0,
-      "ajuda": "Opcional. Deixe 0 para calcular só as arrobas."
+      "ajuda": "Opcional. Deixe 0 para calcular só as arrobas.",
+      "opcional": true
     }
   ],
   "exemplo": [
@@ -47,5 +49,7 @@
   "video": {
     "id": "nkxEtJpCvtk",
     "titulo": "Boi de 540 kg vale quantas arrobas?"
-  }
+  },
+  "grupo": "Peso e venda",
+  "palavras": "boi gado vaca novilha garrote bezerro preco vale valor quanto vender venda peso pesa cabeca"
 }

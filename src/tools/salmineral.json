@@ -12,7 +12,8 @@
     {
       "id": "cabecas",
       "rotulo": "Número de animais",
-      "unidade": "cabeças"
+      "unidade": "cabeças",
+      "exemplo": 100
     },
     {
       "id": "consumoG",
@@ -53,5 +54,7 @@
   "video": {
     "id": "s2CwYeOcBEo",
     "titulo": "Quantos sacos de sal o gado come por mês?"
-  }
+  },
+  "grupo": "Pasto e cocho",
+  "palavras": "cocho gado boi vaca suplemento suplementacao proteinado saco"
 }
