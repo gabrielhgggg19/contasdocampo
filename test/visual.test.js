@@ -103,3 +103,13 @@ test('contraste: 4,5:1 em texto e 3:1 em bordas', () => {
     [b, cor('zap')], [b, cor('mata')], [cor('tinta-brinco'), cor('brinco')], [cor('tinta-brinco'), cor('brinco-claro')]]) assert.ok(razao(a, f) >= 4.5, `texto ${a} em ${f}: ${razao(a, f).toFixed(2)}`);
   for (const [a, f] of [[cor('campo'), b], [cor('campo'), claro], [cor('brinco-esc'), b], [cor('brinco-esc'), claro], [cor('erro'), b], [cor('brinco'), cor('mata')]]) assert.ok(razao(a, f) >= 3, `borda ${a} em ${f}: ${razao(a, f).toFixed(2)}`);
 });
+
+test('aviso indica o profissional certo para o assunto da página', () => {
+  for (const f of readdirSync('src/tools')) {
+    const t = JSON.parse(readFileSync(`src/tools/${f}`, 'utf8'));
+    const html = readFileSync(`dist-visual/${t.slug}/index.html`, 'utf8');
+    const certo = t.secao === 'lavoura' ? 'engenheiro agrônomo' : t.slug === 'taxa-de-prenhez' ? 'médico-veterinário' : 'zootecnista';
+    assert.ok(html.includes(`confirme com um ${certo}.`), t.slug);
+    if (t.secao !== 'lavoura') assert.ok(!/agrônomo/.test(html), t.slug);
+  }
+});

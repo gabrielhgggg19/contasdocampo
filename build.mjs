@@ -30,6 +30,10 @@ export const GRUPOS = {
   lavoura: ['Solo e adubo', 'Terra, plantio e pulverização', 'Colheita e venda'],
   pecuaria: ['Peso e venda', 'Pasto e cocho', 'Leite e cria'],
 };
+// Quem procurar para confirmar o resultado, conforme o assunto da página.
+const confirmeCom = (t) => t.secao === 'lavoura' ? 'Para decisões na lavoura, confirme com um engenheiro agrônomo.'
+  : `Para decisões sobre o rebanho, confirme com um ${t.slug === 'taxa-de-prenhez' ? 'médico-veterinário' : 'zootecnista'}.`;
+
 // Unidades que o produtor pode trocar ao lado do número: [quanto vale na unidade da conta, nome].
 const UNIDADES = {
   area: [['1', 'hectares'], ['2.42', 'alq. paulista'], ['4.84', 'alq. mineiro/goiano'], ['2.7225', 'alq. do Norte'], ['9.68', 'alq. baiano']],
@@ -109,7 +113,7 @@ ${redesHtml('redes-topo')}
 ${corpo}
 </main>
 <footer><div class="larg rodape-grid"><div>
-<p>${esc(site.nome)} — ${esc(site.slogan)}. Resultados são estimativas; confirme com um agrônomo.</p>
+<p>${esc(site.nome)} — ${esc(site.slogan)}. Resultados são estimativas; confirme com um profissional da área.</p>
 <p><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/contato/">Contato</a></p>
 <p>© ${site.ano} ${esc(site.nome)}</p></div>
 ${redesHtml('redes-rodape')}
@@ -191,7 +195,7 @@ ${t.exemplo.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${t.explicacao.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n')}` : ''}
 <p class="fonte"><strong>Fonte:</strong> ${t.fontes.map((f) => `<a href="${esc(f.url)}" rel="noopener" target="_blank">${esc(f.nome)}</a>`).join('; ')}.</p>
-<p class="aviso">Resultado estimado, com base nas fórmulas da fonte citada. Para decisões na lavoura, confirme com um engenheiro agrônomo.</p>
+<p class="aviso">Resultado estimado, com base nas fórmulas da fonte citada. ${confirmeCom(t)}</p>
 <div class="so-cel sec-${t.secao}"><h2>Outras calculadoras da ${sec.nome.toLowerCase()}</h2>
 <ul class="contas">${relacionadas.map(item).join('')}</ul></div>
 </div>${lado}</div></div>`;
