@@ -3,13 +3,13 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, ex
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { calculosDe, carregaCalculos } from './src/exemplos.mjs';
-import { partes } from './src/calc/mostra.js';
+import { partes, semQuebra } from './src/calc/mostra.js';
 import { CONTAS } from './src/calc/contas.js';
 
 // Versão no endereço do CSS e dos scripts: quem tem o arquivo velho guardado baixa o novo.
 const versao = (...arqs) => arqs.reduce((h, a) => h.update(readFileSync(new URL(a, import.meta.url), 'utf8').replace(/\r/g, '')), createHash('md5')).digest('hex').slice(0, 8);
 const CSS_V = versao('./src/assets/style.css');
-const JS_V = versao('./src/assets/app.js', './src/assets/busca.js', './src/calc/mostra.js', './src/calc/contas.js');
+const JS_V = versao('./src/assets/app.js', './src/assets/busca.js', ...readdirSync(new URL('./src/calc/', import.meta.url)).filter((f) => f.endsWith('.js')).sort().map((f) => `./src/calc/${f}`));
 
 const SRC = 'src';
 let DIST = 'dist';
@@ -128,7 +128,7 @@ const numero = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 4, useG
 function campoHtml(c) {
   const id = `f-${c.id}`;
   const [, moeda, resto] = String(c.unidade || '').match(/^(US\$|R\$)?\s*(.*)$/);
-  const desc = [c.unidade && !c.unidades ? `${id}-u` : '', c.ajuda ? `${id}-a` : '', `${id}-m`].filter(Boolean).join(' ');
+  const desc = [c.unidade && !c.unidades ? `${id}-u` : '', c.ajuda ? `${id}-a` : '', c.duvida ? `${id}-d` : '', `${id}-m`].filter(Boolean).join(' ');
   let ctrl;
   if (c.opcoes) {
     ctrl = `<select id="${id}" name="${c.id}" aria-describedby="${desc}">${c.opcoes.map((o) => `<option value="${esc(o.valor)}"${o.valor === c.padrao ? ' selected' : ''}>${esc(o.rotulo)}</option>`).join('')}</select>`;
@@ -137,15 +137,15 @@ function campoHtml(c) {
     const un = c.unidades
       ? `<select class="un" data-de="${c.id}" aria-label="Unidade: ${esc(c.rotulo)}">${UNIDADES[c.unidades].map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`
       : (resto ? `<span class="un">${esc(resto)}</span>` : '');
-    ctrl = `${moeda ? `<span class="un moeda">${moeda}</span>` : ''}<input id="${id}" name="${c.id}" type="text" inputmode="decimal" autocomplete="off"${valor}${c.opcional ? ' data-opcional' : ''} aria-describedby="${desc}">${un}`;
+    ctrl = `${moeda ? `<span class="un moeda">${moeda}</span>` : ''}<input id="${id}" name="${c.id}" type="text" inputmode="decimal" autocomplete="off"${valor}${c.opcional ? ' data-opcional' : ''}${c.duvida ? ` data-duvida="${c.duvida.acima}"` : ''} aria-describedby="${desc}">${un}`;
   }
-  return `<div class="campo${c.largo ? ' full' : ''}"><label for="${id}">${esc(c.rotulo)}</label><div class="caixa">${ctrl}</div><div class="rodape">${c.unidade && !c.unidades ? `<span class="oculto" id="${id}-u">${esc(c.unidade)}</span>` : ''}${c.ajuda ? `<p class="ajuda" id="${id}-a">${esc(c.ajuda)}</p>` : ''}${c.unidades ? '<p class="ajuda convertido" hidden></p>' : ''}<p class="msg" id="${id}-m" aria-live="polite"></p></div></div>`;
+  return `<div class="campo${c.largo ? ' full' : ''}"><label for="${id}">${esc(c.rotulo)}</label><div class="caixa">${ctrl}</div><div class="rodape">${c.unidade && !c.unidades ? `<span class="oculto" id="${id}-u">${esc(c.unidade)}</span>` : ''}${c.ajuda ? `<p class="ajuda" id="${id}-a">${esc(c.ajuda)}</p>` : ''}${c.unidades ? '<p class="ajuda convertido" hidden></p>' : ''}${c.duvida ? `<div role="status"><p class="duvida" id="${id}-d" hidden>${esc(c.duvida.texto)}</p></div>` : ''}<p class="msg" id="${id}-m" aria-live="polite"></p></div></div>`;
 }
 
 // O brinco amarelo: toda resposta aparece nele. Sai do servidor mostrando a conta de exemplo, com o selo EXEMPLO.
 function brincoHtml(id, r) {
   const p = partes(r);
-  return `<div class="brinco" id="${id}" data-estado="exemplo"><p class="selo">Exemplo</p><p class="num${p.num ? '' : ' frase'}" style="--n:${(p.num || p.rotulo).length}">${p.num || p.rotulo}</p><div class="diz"><p class="rot">${p.num ? p.rotulo : ''}</p><div class="det">${p.detalhes.map((d) => `<p>${d}</p>`).join('')}</div><p class="dica">Digite os seus números.</p></div></div>`;
+  return `<div class="brinco" id="${id}" data-estado="exemplo"><p class="selo">Exemplo</p><p class="num${p.num ? '' : ' frase'}" style="--n:${(p.num || p.rotulo).length}">${p.num || p.rotulo}</p><div class="diz"><p class="rot">${p.num ? p.rotulo : ''}</p><div class="det">${p.detalhes.map((d) => `<p>${semQuebra(d)}</p>`).join('')}</div><p class="dica">Digite os seus números.</p></div></div>`;
 }
 
 const CANAL_YT = 'https://www.youtube.com/@contasdocampo/shorts';
@@ -219,7 +219,7 @@ const fotoComCredito = (k) => `<figure>${fotoHtml(k, '(min-width: 960px) 640px, 
 const RENDIMENTOS = [50, 52, 54, 56];
 function contaRapida() {
   const t = ferramentas.find((x) => x.calc === 'arroba');
-  const { r } = calculosDe(t);
+  const { r } = calculosDe(t, { preco: 0 });
   const peso = t.campos.find((c) => c.id === 'pesoVivo');
   return `<form class="calc rapida sec-pecuaria" data-calc="arroba" data-saida="res-boi" data-titulo="${esc(t.h1)}" novalidate>
 <h2>Quantas arrobas dá o seu boi?</h2>

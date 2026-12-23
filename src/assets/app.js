@@ -27,18 +27,18 @@ function selecionaAoTocar(form) {
 
 const forms = [...document.querySelectorAll('form[data-calc]')];
 if (forms.length) {
-  const { partes } = await import(`/calc/mostra.js${V}`);
+  const { partes, semQuebra } = await import(`/calc/mostra.js${V}`);
   const { CONTAS } = await import(`/calc/contas.js${V}`);
   for (const form of forms) {
     selecionaAoTocar(form);
-    import(`/calc/${form.dataset.calc}.js${V}`).then((mod) => ligaCalculadora(form, mod.calcula, partes, CONTAS[form.dataset.calc]));
+    import(`/calc/${form.dataset.calc}.js${V}`).then((mod) => ligaCalculadora(form, mod.calcula, partes, semQuebra, CONTAS[form.dataset.calc]));
   }
   cuidaDaBarra();
 }
 
 // Calcula enquanto a pessoa digita. O brinco tem quatro estados:
 // exemplo (ninguém mexeu), falta (campo vazio), erro (valor impossível) e ok. Só o "ok" é número da pessoa.
-function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
+function ligaCalculadora(form, calcula, partes, semQuebra, [formula, linhas]) {
   const brinco = document.getElementById(form.dataset.saida);
   const detalhe = document.getElementById(`${form.dataset.saida}-detalhe`);
   const inicial = { brinco: brinco.innerHTML, detalhe: detalhe?.innerHTML };
@@ -54,6 +54,16 @@ function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
   const rotulo = (el) => form.querySelector(`label[for="${el.id}"]`).textContent.trim();
   const curto = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 4 });
   const vazio = (el) => el.tagName === 'INPUT' && el.value.trim() === '';
+
+  // Número alto demais para a unidade escolhida: pergunta, mas não trava a conta.
+  const duvidaDe = (el) => el.closest('.campo').querySelector('.duvida');
+  // Fora da página, "Total para a área" não diz qual área: troca pela que a pessoa digitou.
+  function comArea(linha) {
+    const el = campos.find((x) => x.name === 'areaHa');
+    if (!el) return linha;
+    const un = unidadeDe(el);
+    return linha.replace(/^Total(?: para a área)?:/, `Total para ${el.value.trim()} ${!un || un.value === '1' ? 'ha' : un.selectedOptions[0].text}:`);
+  }
 
   function ler() {
     const e = Object.fromEntries(new FormData(form));
@@ -89,14 +99,14 @@ function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
     }
   }
 
-  function pinta(estado, { num = '', rot = '', det = [] }) {
+  function pinta(estado, { num = '', rot = '', det = [], naBarra }) {
     brinco.dataset.estado = estado;
     const n = brinco.querySelector('.num');
     n.textContent = num || rot;
     n.classList.toggle('frase', !num);
     n.style.setProperty('--n', (num || rot).length);
     brinco.querySelector('.rot').textContent = num ? rot : '';
-    brinco.querySelector('.det').innerHTML = det.map((d) => `<p>${d}</p>`).join('');
+    brinco.querySelector('.det').innerHTML = det.map((d) => `<p${d === naBarra ? ' class="na-barra"' : ''}>${semQuebra(d)}</p>`).join('');
   }
 
   function mostraDetalhe(e, r, det) {
@@ -125,13 +135,14 @@ function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
       p.hidden = un.value === '1' || e[el.name] === null;
       p.textContent = p.hidden ? '' : `${el.value.trim()} ${un.selectedOptions[0].text} = ${curto(e[el.name])} ${un.options[0].text}`;
     }
+    for (const el of campos) if (el.dataset.duvida) duvidaDe(el).hidden = !(unidadeDe(el)?.value === '1' && e[el.name] > Number(el.dataset.duvida));
     form.querySelector('.zap')?.remove();
     if (r.ok && !erro) {
       marca(null);
-      const { num, rotulo: rot, detalhes } = partes(r);
-      pinta('ok', { num, rot, det: detalhes });
+      const { num, rotulo: rot, detalhes, naBarra } = partes(r);
+      pinta('ok', { num, rot, det: detalhes, naBarra });
       mostraDetalhe(e, r, detalhes);
-      if (detalhe) form.querySelector('.acoes').append(botaoZap(form, [`${num} ${rot}`.trim(), ...detalhes]));
+      if (detalhe) form.querySelector('.acoes').append(botaoZap(form, [`${num} ${rot}`.trim(), ...detalhes.map(comArea)]));
       esperaDiz = setTimeout(() => { diz.textContent = r.resumo; }, 1000);
       if (detalhe) detalhe.hidden = false;
       return null;
@@ -151,7 +162,7 @@ function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
 
   const mudou = (ev) => {
     if (!ev.target.name && !ev.target.dataset.de) return;
-    mexidos.add(ev.target.name || ev.target.dataset.de);
+    if (ev.target.name) mexidos.add(ev.target.name); // trocar só a unidade não conta: o número continua sendo o da página
     diz.textContent = '';
     atualiza();
   };
@@ -170,7 +181,7 @@ function ligaCalculadora(form, calcula, partes, [formula, linhas]) {
     diz.textContent = '';
     marca(null);
     form.querySelector('.zap')?.remove();
-    form.querySelectorAll('.convertido').forEach((p) => { p.hidden = true; });
+    form.querySelectorAll('.convertido,.duvida').forEach((p) => { p.hidden = true; });
     brinco.dataset.estado = 'exemplo';
     brinco.innerHTML = inicial.brinco;
     if (detalhe) detalhe.innerHTML = inicial.detalhe;

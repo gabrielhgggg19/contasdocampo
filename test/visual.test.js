@@ -4,8 +4,9 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { build, ferramentas, GRUPOS } from '../build.mjs';
 import { calculosDe } from '../src/exemplos.mjs';
 import { CONTAS } from '../src/calc/contas.js';
-import { partes } from '../src/calc/mostra.js';
+import { partes, semQuebra } from '../src/calc/mostra.js';
 import { criaBusca } from '../src/assets/busca.js';
+import * as CALC from '../src/calc/confinamento.js';
 import { parseNumero } from '../src/calc/util.js';
 const slugs = build({ destino: 'dist-visual' });
 const html = Object.fromEntries(slugs.map((s) => [s, readFileSync(`dist-visual/${s ? s + '/' : ''}index.html`, 'utf8')]));
@@ -112,4 +113,32 @@ test('aviso indica o profissional certo para o assunto da página', () => {
     assert.ok(html.includes(`confirme com um ${certo}.`), t.slug);
     if (t.secao !== 'lavoura') assert.ok(!/agrônomo/.test(html), t.slug);
   }
+});
+
+test('confinamento: diz que é por animal e mostra o total do lote', () => {
+  const conta = (cabecas, dias = 100) => CALC.calcula({ pesoVivo: 400, consumoPv: 2.4, materiaSeca: 50, precoKg: 0.8, dias, cabecas });
+  const um = partes(conta(1)), cem = partes(conta(100));
+  assert.equal(um.rotulo, 'por animal por dia');
+  assert.equal(um.detalhes[0], 'Para 1 animal em 100 dias: R$ 1.536,00.');
+  assert.equal(um.naBarra, undefined);
+  assert.equal(cem.naBarra, 'Para 100 animais em 100 dias: R$ 153.600,00.');
+});
+
+test('CTC acima de 30 cmolc vira pergunta sobre a unidade, sem travar', () => {
+  assert.match(html['calculadora-de-calagem'], /name="T"[^>]*data-duvida="30"/);
+  assert.match(html['calculadora-de-calagem'], /id="f-T-d" hidden>CTC muito alta\. Sua análise está em mmolc\/dm³\?/);
+});
+
+test('brinco da página abre com o mesmo número do exemplo resolvido', () => {
+  for (const t of ferramentas) {
+    const p = partes(calculosDe(t).r);
+    const lidos = (txt) => (txt.match(/\d[\d.]*(?:,\d+)?/g) ?? []).map((n) => parseNumero(n.replace(/\.$/, '')));
+    const [valor] = lidos(p.num);
+    const casas = (p.num.split(',')[1] ?? '').replace(/\D/g, '').length;
+    assert.ok(t.exemplo.some((l) => lidos(l).some((n) => Math.abs(n - valor) <= 0.5 / 10 ** casas)), `${t.slug}: ${p.num}`);
+  }
+});
+
+test('R$ não se separa do valor na quebra de linha', () => {
+  assert.equal(semQuebra('Valor: R$ 7.626,67'), 'Valor: R$\u00a07.626,67');
 });

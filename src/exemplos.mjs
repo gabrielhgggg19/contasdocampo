@@ -3,8 +3,8 @@ const modulos = {};
 export async function carregaCalculos(ferramentas) {
   for (const t of ferramentas) modulos[t.calc] ??= await import(`./calc/${t.calc}.js`);
 }
-export function calculosDe(t) {
-  const entradas = Object.fromEntries(t.campos.map((c) => [c.id, c.padrao ?? c.exemplo]));
+export function calculosDe(t, trocas = {}) {
+  const entradas = Object.fromEntries(t.campos.map((c) => [c.id, c.padrao ?? c.exemplo]).concat(Object.entries(trocas)));
   const r = modulos[t.calc].calcula(entradas);
   if (!r.ok) throw new Error(`Exemplo inválido em ${t.slug}: ${r.msg}`);
   return { entradas, r };

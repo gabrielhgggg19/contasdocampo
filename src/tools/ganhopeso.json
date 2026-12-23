@@ -34,9 +34,9 @@
     }
   ],
   "exemplo": [
-    "O lote pesava 300 kg e, 150 dias depois, 390 kg. A meta de abate é 444 kg.",
+    "O lote pesava 300 kg e, 150 dias depois, 390 kg. A meta de abate é 540 kg.",
     "GMD = (390 − 300) ÷ 150 = 0,6 kg por dia.",
-    "Faltam 444 − 390 = 54 kg. Dias até o abate = 54 ÷ 0,6 = 90 dias."
+    "Faltam 540 − 390 = 150 kg. Dias até o abate = 150 ÷ 0,6 = 250 dias."
   ],
   "explicacao": [
     "O ganho médio diário (GMD) mostra quantos quilos o animal ganha por dia. É o principal número para saber se a engorda vai bem.",

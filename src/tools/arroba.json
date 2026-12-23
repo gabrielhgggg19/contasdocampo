@@ -25,15 +25,15 @@
       "id": "preco",
       "rotulo": "Preço da arroba",
       "unidade": "R$",
-      "padrao": 0,
-      "ajuda": "Opcional. Deixe 0 para calcular só as arrobas.",
+      "exemplo": 400,
+      "ajuda": "Opcional. Deixe em branco para calcular só as arrobas.",
       "opcional": true
     }
   ],
   "exemplo": [
-    "Um boi de 550 kg de peso vivo, com rendimento de carcaça de 56%.",
-    "Carcaça = 550 × 0,56 = 308 kg. Arrobas = 308 ÷ 15 = 20,53 @.",
-    "Com a arroba a R$ 400, o boi vale cerca de R$ 8.213,33."
+    "Um boi de 550 kg de peso vivo, com rendimento de carcaça de 52%.",
+    "Carcaça = 550 × 0,52 = 286 kg. Arrobas = 286 ÷ 15 = 19,07 @.",
+    "Com a arroba a R$ 400, o boi vale cerca de R$ 7.626,67."
   ],
   "explicacao": [
     "No Brasil, a arroba do boi equivale a 15 kg de carcaça, não de peso vivo. Por isso, um boi de 540 kg vivo com 50% de rendimento tem 18 arrobas, e não 36.",

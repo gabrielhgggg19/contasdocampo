@@ -27,7 +27,8 @@
       "unidade": "cmolc/dm³",
       "ajuda": "Na análise aparece como T ou CTC. Se estiver em mmolc/dm³, troque a unidade ao lado do número.",
       "exemplo": 8,
-      "unidades": "ctc"
+      "unidades": "ctc",
+      "duvida": { "acima": 30, "texto": "CTC muito alta. Sua análise está em mmolc/dm³? Se estiver, troque a unidade ao lado do número." }
     },
     {
       "id": "PRNT",
