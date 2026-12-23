@@ -1,5 +1,6 @@
 { "slug": "frete-por-saca", "ordem": 14, "secao": "lavoura", "calc": "frete",
-  "titulo": "Calculadora de frete por saca: quanto o frete tira do preço do grão",
+  "titulo": "Frete por saca: passe de R$ por tonelada para R$ por saca",
+  "metaDescricao": "Frete de R$ 150 por tonelada dá R$ 9 por saca de 60 kg. Digite o seu frete e o preço do grão e veja quanto sobra por saca.",
   "h1": "Frete por saca",
   "descricao": "Converta o frete de grãos cobrado em reais por tonelada para reais por saca de 60 kg e veja quanto sobra do preço depois de pagar o transporte.",
   "resumoCurto": "Frete por tonelada convertido em R$ por saca.",

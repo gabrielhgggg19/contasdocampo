@@ -1,6 +1,29 @@
 import { parseNumero, formata } from '/calc/util.js';
 
+// Tocar num campo seleciona o número todo: digitar 50 por cima do "1" dá 50, nunca 150.
+// O iPhone desfaz a seleção quando o dedo solta, então ela é refeita no click que vem do primeiro toque.
+// Do segundo toque em diante o cursor vai para onde a pessoa tocou.
+function selecionaAoTocar(form) {
+  const ehTexto = (el) => el instanceof HTMLInputElement && el.type === 'text';
+  const tudo = (el) => el.setSelectionRange(0, el.value.length);
+  let primeiroToque = null;
+  const tocou = (ev) => { if (ehTexto(ev.target) && ev.target !== document.activeElement) primeiroToque = ev.target; };
+  form.addEventListener('pointerdown', tocou);
+  form.addEventListener('mousedown', tocou);
+  form.addEventListener('focusin', (ev) => { if (ehTexto(ev.target)) tudo(ev.target); });
+  form.addEventListener('click', (ev) => {
+    const el = ev.target;
+    if (el !== primeiroToque) return;
+    primeiroToque = null;
+    // quem arrastou para marcar só um pedaço fica com o pedaço marcado
+    if (el.selectionStart !== el.selectionEnd) return;
+    tudo(el);
+    setTimeout(() => { if (el === document.activeElement && el.selectionStart === el.selectionEnd) tudo(el); }, 0);
+  });
+}
+
 for (const form of document.querySelectorAll('form[data-calc]')) {
+  selecionaAoTocar(form);
   const saida = document.getElementById(form.dataset.saida);
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();

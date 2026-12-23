@@ -159,7 +159,8 @@ ${faq.length ? `<h2>Perguntas frequentes</h2>\n${faq.map((f) => `<details><summa
       { '@type': 'ListItem', position: 2, name: sec.nome, item: url(t.secao) },
       { '@type': 'ListItem', position: 3, name: t.h1, item: url(t.slug) }] },
   ];
-  return layout({ titulo: t.titulo, descricao: t.descricao, slug: t.slug, corpo, jsonld, secao: t.secao });
+  // metaDescricao: texto só para o Google e o compartilhamento; o da página continua em descricao.
+  return layout({ titulo: t.titulo, descricao: t.metaDescricao ?? t.descricao, slug: t.slug, corpo, jsonld, secao: t.secao });
 }
 
 const IC = {
