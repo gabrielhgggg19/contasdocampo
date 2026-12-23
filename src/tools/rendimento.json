@@ -12,13 +12,15 @@
       "id": "pesoVivo",
       "rotulo": "Peso vivo",
       "unidade": "kg",
-      "ajuda": "Peso do animal na fazenda, antes do embarque."
+      "ajuda": "Peso do animal na fazenda, antes do embarque.",
+      "exemplo": 540
     },
     {
       "id": "pesoCarcaca",
       "rotulo": "Peso da carcaça",
       "unidade": "kg",
-      "ajuda": "Peso da carcaça quente no romaneio do frigorífico."
+      "ajuda": "Peso da carcaça quente no romaneio do frigorífico.",
+      "exemplo": 286.2
     }
   ],
   "exemplo": [
@@ -40,5 +42,7 @@
   "video": {
     "id": "nkxEtJpCvtk",
     "titulo": "Boi de 540 kg vale quantas arrobas?"
-  }
+  },
+  "grupo": "Peso e venda",
+  "palavras": "boi vaca abate abater frigorifico gado morto gancho romaneio"
 }

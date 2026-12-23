@@ -1,11 +1,17 @@
-# Créditos das imagens
+# Créditos das imagens e fontes
 
-## src/static/inicio.webp (fundo do topo da página inicial)
-- Foto: "Bois morro do diabo" (gado Nelore no pasto, com o Morro do Diabo ao fundo).
-- Autor: Miguelrangeljr (Wikimedia Commons, obra própria).
-- Origem: https://commons.wikimedia.org/wiki/File:Bois_morro_do_diabo.jpg
-- Licença: domínio público (marcada assim pelo autor no Wikimedia Commons). Pode usar sem pedir autorização; o crédito é cortesia.
-- O que foi feito: reduzida para 1600 px de largura e convertida para WebP (cerca de 46 KB).
+## src/static/boiada.webp e boiada-640.webp
+- Foto: vaqueiro e boiada, de Juliana e Mariana Amorim, publicada no Unsplash (a mesma do antigo pecuaria.webp, em outro recorte).
+- Licença Unsplash: uso livre, crédito opcional. O crédito aparece no início, em /pecuaria/ e em /sobre/.
 
-## src/static/lavoura.webp e src/static/pecuaria.webp
-- Já estavam no site antes deste registro. A origem e a licença não foram anotadas no repositório; conferir e preencher aqui.
+## src/static/colheita.webp e colheita-600.webp
+- Foto: colheita de soja em Rondonópolis (MT), 28/03/2009, de Roosevelt Pinheiro/ABr.
+- Origem: https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_(Roosevelt_Pinheiro)_28mar09.jpg
+- Licença: CC BY 3.0 BR, https://creativecommons.org/licenses/by/3.0/br/ . CRÉDITO OBRIGATÓRIO e aviso de que foi recortada.
+- O crédito está embaixo da foto (início e /lavoura/), em /sobre/ e dentro das imagens de compartilhamento. Não tirar.
+
+## src/static/og/*.jpg (imagens de compartilhamento)
+- Feitas com as duas fotos acima: `node marca/dados-og.mjs | python marca/gerar-og.py`.
+
+## src/static/fontes/
+- Barlow Condensed, Atkinson Hyperlegible Next e Inter (só os algarismos), SIL Open Font License 1.1. Texto em src/static/fontes/LICENCA.txt.

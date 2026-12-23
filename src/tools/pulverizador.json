@@ -12,7 +12,8 @@
       "id": "vazaoBico",
       "rotulo": "Vazão média por bico",
       "unidade": "litros por minuto",
-      "ajuda": "Colete a água de um bico por 1 minuto numa jarra medidora. Faça em vários bicos e tire a média."
+      "ajuda": "Colete a água de um bico por 1 minuto numa jarra medidora. Faça em vários bicos e tire a média.",
+      "exemplo": 0.8
     },
     {
       "id": "velocidade",
@@ -43,5 +44,7 @@
       "nome": "ESALQ/USP — Regulagem e calibração de pulverizadores (fórmulas para barras)",
       "url": "https://edisciplinas.usp.br/mod/resource/view.php?id=2326324"
     }
-  ]
+  ],
+  "grupo": "Terra, plantio e pulverização",
+  "palavras": "veneno agrotoxico bico vazao regular regulagem barra bomba pulverizacao trator calibrar calda"
 }

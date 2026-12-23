@@ -12,13 +12,15 @@
     {
       "id": "cabecas",
       "rotulo": "Número de animais",
-      "unidade": "cabeças"
+      "unidade": "cabeças",
+      "exemplo": 100
     },
     {
       "id": "ganhoKg",
       "rotulo": "Ganho de peso vivo por animal",
       "unidade": "kg",
-      "ajuda": "Peso de saída menos peso de entrada."
+      "ajuda": "Peso de saída menos peso de entrada.",
+      "exemplo": 150
     },
     {
       "id": "rendimento",
@@ -30,7 +32,8 @@
       "id": "custoTotal",
       "rotulo": "Custo total do período",
       "unidade": "R$",
-      "ajuda": "Ração, sal, pasto, vacinas, mão de obra e demais despesas. Não inclua a compra dos animais."
+      "ajuda": "Ração, sal, pasto, vacinas, mão de obra e demais despesas. Não inclua a compra dos animais.",
+      "exemplo": 150000
     }
   ],
   "exemplo": [
@@ -52,5 +55,7 @@
       "nome": "Conab — Custos de produção pecuária",
       "url": "https://www.conab.gov.br/info-agro/custos-de-producao"
     }
-  ]
+  ],
+  "grupo": "Peso e venda",
+  "palavras": "boi gado engorda gasto despesa lucro prejuizo"
 }

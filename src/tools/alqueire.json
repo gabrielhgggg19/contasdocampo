@@ -10,7 +10,8 @@
     {
       "id": "quantidade",
       "rotulo": "Quantidade",
-      "ajuda": "Número de alqueires ou de hectares, conforme a direção escolhida."
+      "ajuda": "Número de alqueires ou de hectares, conforme a direção escolhida.",
+      "exemplo": 10
     },
     {
       "id": "tipo",
@@ -77,5 +78,7 @@
       "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv82398.pdf"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Terra, plantio e pulverização",
+  "palavras": "medida terra area paulista mineiro goiano baiano sitio fazenda roca metro quadrado m2 tamanho"
 }

@@ -12,17 +12,20 @@
       "id": "custoHa",
       "rotulo": "Custo total por hectare",
       "unidade": "R$",
-      "ajuda": "Some sementes, adubos, defensivos, operações, arrendamento e demais despesas."
+      "ajuda": "Some sementes, adubos, defensivos, operações, arrendamento e demais despesas.",
+      "exemplo": 5400
     },
     {
       "id": "scHa",
       "rotulo": "Produtividade",
-      "unidade": "sacas/ha"
+      "unidade": "sacas/ha",
+      "exemplo": 60
     },
     {
       "id": "precoSaca",
       "rotulo": "Preço de venda da saca",
-      "unidade": "R$"
+      "unidade": "R$",
+      "exemplo": 120
     }
   ],
   "exemplo": [
@@ -46,5 +49,7 @@
   "video": {
     "id": "0PHMGU8qLUY",
     "titulo": "Quanto custa cada saca que você colhe?"
-  }
+  },
+  "grupo": "Colheita e venda",
+  "palavras": "lucro prejuizo soja milho gasto despesa preco vender valor vale"
 }

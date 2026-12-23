@@ -11,17 +11,20 @@
     {
       "id": "pesoInicial",
       "rotulo": "Peso na primeira pesagem",
-      "unidade": "kg"
+      "unidade": "kg",
+      "exemplo": 300
     },
     {
       "id": "pesoAtual",
       "rotulo": "Peso na última pesagem",
-      "unidade": "kg"
+      "unidade": "kg",
+      "exemplo": 390
     },
     {
       "id": "dias",
       "rotulo": "Dias entre as pesagens",
-      "unidade": "dias"
+      "unidade": "dias",
+      "exemplo": 150
     },
     {
       "id": "pesoAlvo",
@@ -31,9 +34,9 @@
     }
   ],
   "exemplo": [
-    "O lote pesava 300 kg e, 150 dias depois, 390 kg. A meta de abate é 444 kg.",
+    "O lote pesava 300 kg e, 150 dias depois, 390 kg. A meta de abate é 540 kg.",
     "GMD = (390 − 300) ÷ 150 = 0,6 kg por dia.",
-    "Faltam 444 − 390 = 54 kg. Dias até o abate = 54 ÷ 0,6 = 90 dias."
+    "Faltam 540 − 390 = 150 kg. Dias até o abate = 150 ÷ 0,6 = 250 dias."
   ],
   "explicacao": [
     "O ganho médio diário (GMD) mostra quantos quilos o animal ganha por dia. É o principal número para saber se a engorda vai bem.",
@@ -45,5 +48,7 @@
       "nome": "Embrapa Gado de Corte",
       "url": "https://www.embrapa.br/gado-de-corte"
     }
-  ]
+  ],
+  "grupo": "Peso e venda",
+  "palavras": "gmd boi gado engorda engordar bezerro garrote recria pesagem balanca crescer"
 }

@@ -11,13 +11,16 @@
       "id": "producaoKg",
       "rotulo": "Produção colhida",
       "unidade": "kg",
-      "ajuda": "Peso total colhido no talhão. Se tiver em toneladas, multiplique por 1.000."
+      "ajuda": "Peso total colhido no talhão. Se tiver em toneladas, multiplique por 1.000.",
+      "exemplo": 360000
     },
     {
       "id": "areaHa",
       "rotulo": "Área colhida",
       "unidade": "hectares",
-      "ajuda": "Área do talhão em hectares."
+      "ajuda": "Área do talhão. Se você mede em alqueire, troque a unidade ao lado do número.",
+      "exemplo": 100,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -46,5 +49,7 @@
       "url": "https://www.conab.gov.br/info-agro/safras/graos"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Colheita e venda",
+  "palavras": "soja milho trigo feijao sorgo produtividade saca rendimento talhao colheita quanto colheu deu"
 }

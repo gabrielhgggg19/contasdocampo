@@ -25,7 +25,7 @@
       "id": "germinacao",
       "rotulo": "Germinação do lote",
       "unidade": "%",
-      "padrao": 85,
+      "padrao": 80,
       "ajuda": "Está no boletim de análise da semente."
     },
     {
@@ -53,5 +53,7 @@
       "url": "https://www.embrapa.br/soja"
     }
   ],
-  "secao": "lavoura"
+  "secao": "lavoura",
+  "grupo": "Terra, plantio e pulverização",
+  "palavras": "plantio plantar plantadeira semeadora semente populacao soja milho feijao algodao estande germinacao pms"
 }

@@ -11,12 +11,14 @@
       "id": "pesoKg",
       "rotulo": "Peso bruto",
       "unidade": "kg",
-      "ajuda": "Peso da carga na balança."
+      "ajuda": "Peso da carga na balança.",
+      "exemplo": 10000
     },
     {
       "id": "umidade",
       "rotulo": "Umidade do grão",
-      "unidade": "%"
+      "unidade": "%",
+      "exemplo": 18
     },
     {
       "id": "umidadePadrao",
@@ -75,5 +77,7 @@
   "video": {
     "id": "MUySJCU7pW4",
     "titulo": "Sua soja perdeu R$ 3 mil na balança"
-  }
+  },
+  "grupo": "Colheita e venda",
+  "palavras": "soja milho armazem cooperativa quebra secagem secar balanca agua molhado desagio classificacao cerealista"
 }

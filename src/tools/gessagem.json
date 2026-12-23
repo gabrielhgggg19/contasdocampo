@@ -12,7 +12,8 @@
       "id": "argila",
       "rotulo": "Teor de argila",
       "unidade": "%",
-      "ajuda": "Da análise de solo (camada de 20 a 40 cm). Se estiver em g/kg, divida por 10."
+      "ajuda": "Da análise de solo (camada de 20 a 40 cm). Se estiver em g/kg, divida por 10.",
+      "exemplo": 40
     },
     {
       "id": "tipo",
@@ -33,7 +34,8 @@
       "id": "areaHa",
       "rotulo": "Área",
       "unidade": "hectares",
-      "padrao": 1
+      "padrao": 1,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -54,5 +56,7 @@
       "nome": "Embrapa Cerrados — Uso de gesso agrícola nos solos do Cerrado (Circular Técnica 32)",
       "url": "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/568533/1/cirtec32.pdf"
     }
-  ]
+  ],
+  "grupo": "Solo e adubo",
+  "palavras": "gesso argila solo terra enxofre calcio"
 }

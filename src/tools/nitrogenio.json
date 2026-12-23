@@ -12,7 +12,8 @@
       "id": "doseN",
       "rotulo": "Dose de nitrogênio (N)",
       "unidade": "kg/ha",
-      "ajuda": "Da recomendação de adubação."
+      "ajuda": "Da recomendação de adubação.",
+      "exemplo": 90
     },
     {
       "id": "fonte",
@@ -37,7 +38,8 @@
       "id": "areaHa",
       "rotulo": "Área",
       "unidade": "hectares",
-      "padrao": 1
+      "padrao": 1,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -54,5 +56,7 @@
       "nome": "Embrapa Cerrados — Cerrado: correção do solo e adubação",
       "url": "https://www.embrapa.br/cerrados"
     }
-  ]
+  ],
+  "grupo": "Solo e adubo",
+  "palavras": "adubo cobertura fertilizante sulfato nitrato milho pasto capim n"
 }

@@ -11,6 +11,6 @@ export function calcula(e) {
   const sementesHa = e.populacaoHa / (e.germinacao / 100);
   const kgHa = (sementesHa * e.pms) / 1e6;
   return { ok: true, resultado: { plantasMetro, sementesMetro, sementesHa, kgHa },
-    resumo: `${formata(sementesMetro, 1)} sementes por metro`,
-    resumoHtml: `<p class="grande">${formata(sementesMetro, 1)} sementes/metro</p><p>${formata(plantasMetro, 1)} plantas/metro esperadas · ${formata(kgHa, 1)} kg de sementes por hectare</p>` };
+    resumo: `${formata(sementesMetro)} sementes por metro`,
+    resumoHtml: `<p class="grande">${formata(sementesMetro)} sementes/metro</p><p>${formata(plantasMetro, 1)} plantas/metro esperadas · ${formata(kgHa, 1)} kg de sementes por hectare</p>` };
 }

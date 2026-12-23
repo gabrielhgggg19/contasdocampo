@@ -11,7 +11,8 @@
       "id": "V1",
       "rotulo": "Saturação por bases atual (V1)",
       "unidade": "%",
-      "ajuda": "Está na análise de solo como V% ou V."
+      "ajuda": "Está na análise de solo como V% ou V.",
+      "exemplo": 30
     },
     {
       "id": "V2",
@@ -24,7 +25,10 @@
       "id": "T",
       "rotulo": "CTC a pH 7 (T)",
       "unidade": "cmolc/dm³",
-      "ajuda": "Na análise aparece como T ou CTC. Se estiver em mmolc/dm³, divida por 10."
+      "ajuda": "Na análise aparece como T ou CTC. Se estiver em mmolc/dm³, troque a unidade ao lado do número.",
+      "exemplo": 8,
+      "unidades": "ctc",
+      "duvida": { "acima": 30, "texto": "CTC muito alta. Sua análise está em mmolc/dm³? Se estiver, troque a unidade ao lado do número." }
     },
     {
       "id": "PRNT",
@@ -37,7 +41,8 @@
       "id": "areaHa",
       "rotulo": "Área",
       "unidade": "hectares",
-      "padrao": 1
+      "padrao": 1,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -58,7 +63,7 @@
     },
     {
       "p": "A análise traz a CTC em mmolc/dm³. E agora?",
-      "r": "Divida por 10 para converter para cmolc/dm³ antes de usar na calculadora."
+      "r": "Escolha mmolc/dm³ ao lado do número da CTC e a calculadora converte sozinha. Para fazer na mão, divida por 10 para passar a cmolc/dm³."
     }
   ],
   "fontes": [
@@ -71,5 +76,7 @@
   "video": {
     "id": "zzPkINI555s",
     "titulo": "Quanto calcário sua lavoura precisa?"
-  }
+  },
+  "grupo": "Solo e adubo",
+  "palavras": "cal calcario acidez acido ph solo terra v% prnt analise corrigir correcao"
 }

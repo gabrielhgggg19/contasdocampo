@@ -11,17 +11,21 @@
     {
       "id": "cabecas",
       "rotulo": "Número de animais",
-      "unidade": "cabeças"
+      "unidade": "cabeças",
+      "exemplo": 100
     },
     {
       "id": "pesoMedio",
       "rotulo": "Peso médio",
-      "unidade": "kg"
+      "unidade": "kg",
+      "exemplo": 360
     },
     {
       "id": "areaHa",
       "rotulo": "Área de pasto",
-      "unidade": "hectares"
+      "unidade": "hectares",
+      "exemplo": 40,
+      "unidades": "area"
     }
   ],
   "exemplo": [
@@ -39,5 +43,7 @@
       "nome": "Embrapa — Métodos de cálculo de taxa de lotação em pastagens",
       "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/47626/1/PROCIPMS2006.00114.pdf"
     }
-  ]
+  ],
+  "grupo": "Pasto e cocho",
+  "palavras": "capim pastagem pasto brachiaria braquiaria cabeca boi vaca gado piquete ua quantos cabem cabe rotacionado"
 }
